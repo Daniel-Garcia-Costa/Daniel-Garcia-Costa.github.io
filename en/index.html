@@ -22,16 +22,16 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0A1B1F;
-    --surface: #102A30;
-    --ink: #E6F0F1;
-    --muted: #9DB5B9;
-    --line: #21424A;
-    --petrol: #6FC3CF;
+    --bg: #0B0C0D;
+    --surface: #151719;
+    --ink: #ECEFF0;
+    --muted: #A1A9AD;
+    --line: #2A2E31;
+    --petrol: #9CC4EC;
     --gold: #E2B93B;
-    --gold-soft: #3A3014;
+    --gold-soft: #2E2813;
     --blue: #7DB4E0;
-    --link: #8CCBEA;
+    --link: #8FC1EE;
     --focus: #E2B93B;
   }
 }
@@ -88,8 +88,8 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.08; letter-spacing: -
 .bars { display: flex; align-items: flex-end; gap: 28px; height: 190px; border-bottom: 2px solid var(--ink); padding: 0 8px; }
 .bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
 .bar .col { width: 100%; max-width: 110px; border-radius: 4px 4px 0 0; position: relative; transform-origin: bottom; }
-.bar.home .col { background: var(--petrol); height: 56%; }
-.bar.away .col { background: var(--gold); height: 34%; }
+.bar.home .col { background: var(--petrol); height: 57.5%; }
+.bar.away .col { background: var(--gold); height: 33.8%; }
 .bar .val { font-weight: 750; font-size: 1.5rem; letter-spacing: -0.02em; margin-bottom: 6px; }
 .labels { display: flex; gap: 28px; padding: 8px 8px 0; font-size: 14px; color: var(--muted); }
 .labels span { flex: 1; text-align: center; }
@@ -117,6 +117,7 @@ h2.sec { font-size: 1.7rem; letter-spacing: -0.02em; margin: 0 0 8px; line-heigh
 .findings { margin: 0; padding-left: 1.1em; }
 .findings li { margin-bottom: 12px; }
 .findings b { color: var(--ink); }
+.appbox { margin-top: 56px; padding-top: 44px; border-top: 1px solid var(--line); }
 
 /* Work */
 .jobs { display: grid; gap: 0; }
@@ -178,6 +179,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
   .hero .wrap { gap: 36px; }
   .job { grid-template-columns: 1fr; gap: 6px; }
   .edu li { flex-direction: column; gap: 2px; }
+  .appbox { margin-top: 44px; padding-top: 36px; }
 }
 </style>
 </head>
@@ -214,11 +216,11 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
     </div>
 
     <figure class="chart" style="margin:0" aria-labelledby="chart-title">
-      <h2 id="chart-title">Playing at home is worth 22 percentage points</h2>
+      <h2 id="chart-title">Playing at home is worth almost 24 percentage points</h2>
       <p class="sub">Points won as a share of points available, all clubs, Brazilian league 2026</p>
-      <div class="bars" role="img" aria-label="Points rate at home: 56 percent. Away: 34 percent.">
-        <div class="bar home"><span class="val">56%</span><div class="col"></div></div>
-        <div class="bar away"><span class="val">34%</span><div class="col"></div></div>
+      <div class="bars" role="img" aria-label="Points rate at home: 57.5 percent. Away: 33.8 percent.">
+        <div class="bar home"><span class="val">57.5%</span><div class="col"></div></div>
+        <div class="bar away"><span class="val">33.8%</span><div class="col"></div></div>
       </div>
       <div class="labels"><span>At home</span><span>Away</span></div>
       <p class="note">One of the findings from my Brasileirão dashboard, below.</p>
@@ -237,7 +239,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
         <p>A Power BI dashboard covering three seasons (2024 to 2026). Data comes from the football-data.org API through Power Query M, and the model refreshes without manual work.</p>
         <p>The core decision was to store two rows per match, one from each team's perspective. That turns summing points into a simple aggregation and makes home-advantage analysis almost free, without spreading <code>USERELATIONSHIP</code> across the measures.</p>
         <ul class="facts">
-          <li><strong>1,040</strong><span>matches</span></li>
+          <li><strong>1,140</strong><span>matches</span></li>
           <li><strong>27</strong><span>clubs</span></li>
           <li><strong>60</strong><span>DAX measures</span></li>
           <li><strong>5</strong><span>pages</span></li>
@@ -254,13 +256,37 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
       <div>
         <h3>What the data showed</h3>
         <ul class="findings">
-          <li><b>Home teams win 47% of matches.</b> Away teams win 26%. Home advantage is still the strongest variable in the league.</li>
-          <li><b>Grêmio takes 60% of available points at home and 12% away.</b> It is the biggest home dependence of the season.</li>
+          <li><b>Home teams win 49% of matches.</b> Away teams win 25%. Home advantage is still the strongest variable in the league.</li>
+          <li><b>Vitória took 35 of its 44 points at home and only 9 away.</b> It is the biggest home dependence of the season.</li>
           <li><b>Flamengo leads both as a home and as an away team.</b> Few leaders build their season on both sides.</li>
-          <li><b>Some clubs reached round 22 with a positive goal difference and ended negative.</b> The final table shows the outcome; the round-by-round goal difference shows where the season went wrong.</li>
+          <li><b>Botafogo was 5th in rounds 21 and 22 and finished 17th.</b> The final table shows the outcome; the round-by-round trajectory shows where the season went wrong.</li>
         </ul>
         <h3 style="margin-top:26px">What the project does not do</h3>
         <p>There are no expected goals (xG) in free sources for the Brazilian league, top scorer data is partial, and cards sit behind the API's paid plan. I documented these limits on the project page.</p>
+      </div>
+    </div>
+
+    <div class="project appbox" id="app">
+      <div>
+        <h3>Interactive app: the dashboard in the browser and on your phone</h3>
+        <p>For people without Power BI, I rebuilt the five screens as a web app. You can switch seasons, pick a club and follow its season round by round, all in the browser.</p>
+        <p>It is a single file in HTML, CSS and JavaScript, with no charting libraries: the charts are drawn in SVG. On a phone the layout changes and the menu moves to the bottom of the screen, like a native app. (The app interface is in Portuguese.)</p>
+        <ul class="stack" aria-label="App technologies">
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li><li>PWA</li><li>Python</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="https://daniel-garcia-costa.github.io/brasileirao/app.html">Open the app</a>
+          <a class="btn ghost" href="https://github.com/Daniel-Garcia-Costa/brasileirao">View the code on GitHub</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>What it does</h3>
+        <ul class="findings">
+          <li><b>Filters by season and by club.</b> Three seasons and 27 clubs, with standings, recent matches, goal difference and the round-by-round results map.</li>
+          <li><b>Installs on your phone.</b> It runs full screen and opens even without internet after the first visit.</li>
+          <li><b>Matches the dashboard.</b> I checked the app's numbers against Power BI: standings, goals, top scorers and home advantage.</li>
+        </ul>
       </div>
     </div>
   </div>
