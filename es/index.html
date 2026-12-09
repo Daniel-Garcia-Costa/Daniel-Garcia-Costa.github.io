@@ -22,16 +22,16 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0A1B1F;
-    --surface: #102A30;
-    --ink: #E6F0F1;
-    --muted: #9DB5B9;
-    --line: #21424A;
-    --petrol: #6FC3CF;
+    --bg: #0B0C0D;
+    --surface: #151719;
+    --ink: #ECEFF0;
+    --muted: #A1A9AD;
+    --line: #2A2E31;
+    --petrol: #9CC4EC;
     --gold: #E2B93B;
-    --gold-soft: #3A3014;
+    --gold-soft: #2E2813;
     --blue: #7DB4E0;
-    --link: #8CCBEA;
+    --link: #8FC1EE;
     --focus: #E2B93B;
   }
 }
@@ -88,8 +88,8 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.08; letter-spacing: -
 .bars { display: flex; align-items: flex-end; gap: 28px; height: 190px; border-bottom: 2px solid var(--ink); padding: 0 8px; }
 .bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
 .bar .col { width: 100%; max-width: 110px; border-radius: 4px 4px 0 0; position: relative; transform-origin: bottom; }
-.bar.home .col { background: var(--petrol); height: 56%; }
-.bar.away .col { background: var(--gold); height: 34%; }
+.bar.home .col { background: var(--petrol); height: 57.5%; }
+.bar.away .col { background: var(--gold); height: 33.8%; }
 .bar .val { font-weight: 750; font-size: 1.5rem; letter-spacing: -0.02em; margin-bottom: 6px; }
 .labels { display: flex; gap: 28px; padding: 8px 8px 0; font-size: 14px; color: var(--muted); }
 .labels span { flex: 1; text-align: center; }
@@ -117,6 +117,7 @@ h2.sec { font-size: 1.7rem; letter-spacing: -0.02em; margin: 0 0 8px; line-heigh
 .findings { margin: 0; padding-left: 1.1em; }
 .findings li { margin-bottom: 12px; }
 .findings b { color: var(--ink); }
+.appbox { margin-top: 56px; padding-top: 44px; border-top: 1px solid var(--line); }
 
 /* Work */
 .jobs { display: grid; gap: 0; }
@@ -178,6 +179,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
   .hero .wrap { gap: 36px; }
   .job { grid-template-columns: 1fr; gap: 6px; }
   .edu li { flex-direction: column; gap: 2px; }
+  .appbox { margin-top: 44px; padding-top: 36px; }
 }
 </style>
 </head>
@@ -214,11 +216,11 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
     </div>
 
     <figure class="chart" style="margin:0" aria-labelledby="chart-title">
-      <h2 id="chart-title">Jugar de local vale 22 puntos porcentuales</h2>
+      <h2 id="chart-title">Jugar de local vale casi 24 puntos porcentuales</h2>
       <p class="sub">Aprovechamiento de puntos de todos los clubes, Brasileirão 2026</p>
-      <div class="bars" role="img" aria-label="Aprovechamiento como local: 56 por ciento. Como visitante: 34 por ciento.">
-        <div class="bar home"><span class="val">56%</span><div class="col"></div></div>
-        <div class="bar away"><span class="val">34%</span><div class="col"></div></div>
+      <div class="bars" role="img" aria-label="Aprovechamiento como local: 57,5 por ciento. Como visitante: 33,8 por ciento.">
+        <div class="bar home"><span class="val">57,5%</span><div class="col"></div></div>
+        <div class="bar away"><span class="val">33,8%</span><div class="col"></div></div>
       </div>
       <div class="labels"><span>Como local</span><span>Como visitante</span></div>
       <p class="note">Uno de los hallazgos de mi dashboard del Brasileirão, más abajo.</p>
@@ -237,7 +239,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
         <p>Dashboard en Power BI con tres temporadas (2024 a 2026). Los datos llegan desde la API de football-data.org mediante Power Query M, y el modelo se actualiza sin trabajo manual.</p>
         <p>La decisión central fue guardar dos filas por partido, una desde la perspectiva de cada equipo. Así, sumar puntos se vuelve una agregación simple y el análisis de la ventaja de local sale casi gratis, sin esparcir <code>USERELATIONSHIP</code> por las medidas.</p>
         <ul class="facts">
-          <li><strong>1.040</strong><span>partidos</span></li>
+          <li><strong>1.140</strong><span>partidos</span></li>
           <li><strong>27</strong><span>clubes</span></li>
           <li><strong>60</strong><span>medidas DAX</span></li>
           <li><strong>5</strong><span>páginas</span></li>
@@ -254,13 +256,37 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
       <div>
         <h3>Lo que mostraron los datos</h3>
         <ul class="findings">
-          <li><b>Los locales ganan el 47% de los partidos.</b> Los visitantes ganan el 26%. La localía sigue siendo la variable más fuerte del campeonato.</li>
-          <li><b>Grêmio aprovecha el 60% de los puntos en casa y el 12% de visitante.</b> Es la mayor dependencia de localía de la temporada.</li>
+          <li><b>Los locales ganan el 49% de los partidos.</b> Los visitantes ganan el 25%. La localía sigue siendo la variable más fuerte del campeonato.</li>
+          <li><b>Vitória hizo 35 de sus 44 puntos en casa y solo 9 de visitante.</b> Es la mayor dependencia de localía de la temporada.</li>
           <li><b>Flamengo lidera tanto como local como de visitante.</b> Pocos líderes construyen su campaña en ambos lados.</li>
-          <li><b>Algunos clubes llegaron a la ronda 22 con diferencia de goles positiva y terminaron en negativo.</b> La tabla final muestra el desenlace; la diferencia de goles ronda por ronda muestra dónde se torció la campaña.</li>
+          <li><b>Botafogo fue 5.º en las rondas 21 y 22 y terminó 17.º.</b> La tabla final muestra el desenlace; la trayectoria ronda por ronda muestra dónde se torció la campaña.</li>
         </ul>
         <h3 style="margin-top:26px">Lo que el proyecto no hace</h3>
         <p>No hay goles esperados (xG) en fuentes gratuitas para el campeonato brasileño, los datos de goleadores son parciales y las tarjetas están en el plan de pago de la API. Dejé estos límites documentados en la página del proyecto.</p>
+      </div>
+    </div>
+
+    <div class="project appbox" id="app">
+      <div>
+        <h3>App interactiva: el dashboard en el navegador y en el celular</h3>
+        <p>Para quien no tiene Power BI, rehice las cinco pantallas como una app web. Se puede cambiar de temporada, elegir un club y seguir su campaña ronda por ronda, todo en el navegador.</p>
+        <p>Es un único archivo en HTML, CSS y JavaScript, sin bibliotecas de gráficos: los gráficos se dibujan en SVG. En el celular el diseño cambia y el menú pasa a la parte inferior de la pantalla, como en una aplicación. (La interfaz de la app está en portugués.)</p>
+        <ul class="stack" aria-label="Tecnologías de la app">
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li><li>PWA</li><li>Python</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="https://daniel-garcia-costa.github.io/brasileirao/app.html">Abrir la app</a>
+          <a class="btn ghost" href="https://github.com/Daniel-Garcia-Costa/brasileirao">Ver el código en GitHub</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Lo que hace</h3>
+        <ul class="findings">
+          <li><b>Filtra por temporada y por club.</b> Son tres temporadas y 27 clubes, con clasificación, últimos partidos, diferencia de goles y el mapa de resultados ronda por ronda.</li>
+          <li><b>Se instala en el celular.</b> Funciona a pantalla completa y abre incluso sin internet después de la primera visita.</li>
+          <li><b>Coincide con el dashboard.</b> Comparé los números de la app con los de Power BI: clasificación, goles, goleadores y localía.</li>
+        </ul>
       </div>
     </div>
   </div>
