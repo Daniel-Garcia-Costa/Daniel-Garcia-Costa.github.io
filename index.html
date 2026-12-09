@@ -22,16 +22,16 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0A1B1F;
-    --surface: #102A30;
-    --ink: #E6F0F1;
-    --muted: #9DB5B9;
-    --line: #21424A;
-    --petrol: #6FC3CF;
+    --bg: #0B0C0D;
+    --surface: #151719;
+    --ink: #ECEFF0;
+    --muted: #A1A9AD;
+    --line: #2A2E31;
+    --petrol: #9CC4EC;
     --gold: #E2B93B;
-    --gold-soft: #3A3014;
+    --gold-soft: #2E2813;
     --blue: #7DB4E0;
-    --link: #8CCBEA;
+    --link: #8FC1EE;
     --focus: #E2B93B;
   }
 }
@@ -88,8 +88,8 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.08; letter-spacing: -
 .bars { display: flex; align-items: flex-end; gap: 28px; height: 190px; border-bottom: 2px solid var(--ink); padding: 0 8px; }
 .bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
 .bar .col { width: 100%; max-width: 110px; border-radius: 4px 4px 0 0; position: relative; transform-origin: bottom; }
-.bar.home .col { background: var(--petrol); height: 56%; }
-.bar.away .col { background: var(--gold); height: 34%; }
+.bar.home .col { background: var(--petrol); height: 57.5%; }
+.bar.away .col { background: var(--gold); height: 33.8%; }
 .bar .val { font-weight: 750; font-size: 1.5rem; letter-spacing: -0.02em; margin-bottom: 6px; }
 .labels { display: flex; gap: 28px; padding: 8px 8px 0; font-size: 14px; color: var(--muted); }
 .labels span { flex: 1; text-align: center; }
@@ -117,6 +117,7 @@ h2.sec { font-size: 1.7rem; letter-spacing: -0.02em; margin: 0 0 8px; line-heigh
 .findings { margin: 0; padding-left: 1.1em; }
 .findings li { margin-bottom: 12px; }
 .findings b { color: var(--ink); }
+.appbox { margin-top: 56px; padding-top: 44px; border-top: 1px solid var(--line); }
 
 /* Work */
 .jobs { display: grid; gap: 0; }
@@ -178,6 +179,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
   .hero .wrap { gap: 36px; }
   .job { grid-template-columns: 1fr; gap: 6px; }
   .edu li { flex-direction: column; gap: 2px; }
+  .appbox { margin-top: 44px; padding-top: 36px; }
 }
 </style>
 </head>
@@ -214,11 +216,11 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
     </div>
 
     <figure class="chart" style="margin:0" aria-labelledby="chart-title">
-      <h2 id="chart-title">Jogar em casa vale 22 pontos percentuais</h2>
+      <h2 id="chart-title">Jogar em casa vale quase 24 pontos percentuais</h2>
       <p class="sub">Aproveitamento de pontos de todos os clubes, Brasileirão 2026</p>
-      <div class="bars" role="img" aria-label="Aproveitamento como mandante: 56 por cento. Como visitante: 34 por cento.">
-        <div class="bar home"><span class="val">56%</span><div class="col"></div></div>
-        <div class="bar away"><span class="val">34%</span><div class="col"></div></div>
+      <div class="bars" role="img" aria-label="Aproveitamento como mandante: 57,5 por cento. Como visitante: 33,8 por cento.">
+        <div class="bar home"><span class="val">57,5%</span><div class="col"></div></div>
+        <div class="bar away"><span class="val">33,8%</span><div class="col"></div></div>
       </div>
       <div class="labels"><span>Como mandante</span><span>Como visitante</span></div>
       <p class="note">Um dos achados do meu dashboard do Brasileirão, abaixo.</p>
@@ -237,7 +239,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
         <p>Dashboard em Power BI com três temporadas (2024 a 2026). Os dados chegam da API do football-data.org por Power Query M, e o modelo se atualiza sem trabalho manual.</p>
         <p>A decisão central foi guardar duas linhas por partida, uma de cada time. Com isso, somar pontos vira uma soma simples e a análise de mando de campo sai quase de graça, sem espalhar <code>USERELATIONSHIP</code> pelas medidas.</p>
         <ul class="facts">
-          <li><strong>1.040</strong><span>partidas</span></li>
+          <li><strong>1.140</strong><span>partidas</span></li>
           <li><strong>27</strong><span>clubes</span></li>
           <li><strong>60</strong><span>medidas DAX</span></li>
           <li><strong>5</strong><span>páginas</span></li>
@@ -254,13 +256,37 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
       <div>
         <h3>O que o dado mostrou</h3>
         <ul class="findings">
-          <li><b>Mandantes vencem 47% das partidas.</b> Visitantes ganham 26%. O mando ainda é a variável mais forte do campeonato.</li>
-          <li><b>O Grêmio aproveita 60% dos pontos em casa e 12% fora.</b> É a maior dependência de mando da temporada.</li>
+          <li><b>Mandantes vencem 49% das partidas.</b> Visitantes ganham 25%. O mando ainda é a variável mais forte do campeonato.</li>
+          <li><b>O Vitória fez 35 dos seus 44 pontos em casa e só 9 fora.</b> É a maior dependência de mando da temporada.</li>
           <li><b>O Flamengo lidera como mandante e como visitante.</b> Poucos líderes constroem a campanha nos dois lados.</li>
-          <li><b>Alguns clubes chegaram à rodada 22 com saldo positivo e terminaram negativos.</b> A tabela final mostra o destino, e o saldo por rodada mostra onde a campanha desandou.</li>
+          <li><b>O Botafogo foi o 5º colocado nas rodadas 21 e 22 e terminou em 17º.</b> A tabela final mostra o destino, e a trajetória rodada a rodada mostra onde a campanha desandou.</li>
         </ul>
         <h3 style="margin-top:26px">O que o projeto não faz</h3>
         <p>Não há gols esperados (xG) em fontes gratuitas para o Brasileirão, a artilharia é parcial e cartões estão em plano pago da API. Deixei esses limites documentados na página do projeto.</p>
+      </div>
+    </div>
+
+    <div class="project appbox" id="app">
+      <div>
+        <h3>App interativo: o dashboard no navegador e no celular</h3>
+        <p>Para quem não tem Power BI, refiz as cinco telas como um app web. Dá para trocar de temporada, escolher um clube e acompanhar a campanha dele rodada a rodada, tudo no navegador.</p>
+        <p>É um arquivo único em HTML, CSS e JavaScript, sem bibliotecas de gráficos: os gráficos são desenhados em SVG. No celular o layout muda e o menu vai para a parte de baixo da tela, como num aplicativo.</p>
+        <ul class="stack" aria-label="Tecnologias do app">
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li><li>PWA</li><li>Python</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="https://daniel-garcia-costa.github.io/brasileirao/app.html">Abrir o app</a>
+          <a class="btn ghost" href="https://github.com/Daniel-Garcia-Costa/brasileirao">Ver o código no GitHub</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>O que ele faz</h3>
+        <ul class="findings">
+          <li><b>Filtra por temporada e por clube.</b> São três temporadas e 27 clubes, com classificação, últimos jogos, saldo de gols e o mapa de resultados rodada a rodada.</li>
+          <li><b>Instala no celular.</b> Funciona em tela cheia e abre mesmo sem internet depois da primeira visita.</li>
+          <li><b>Bate com o dashboard.</b> Conferi os números do app contra os do Power BI: classificação, gols, artilharia e mando de campo.</li>
+        </ul>
       </div>
     </div>
   </div>
