@@ -173,16 +173,16 @@ Meu projeto pessoal em Power BI: três temporadas do Campeonato Brasileiro, com 
 
 ## 🌐 Sobre este repositório
 
-O código do próprio portfólio, em **três idiomas**:
+O código do próprio portfólio, em **três idiomas** na mesma página. O site abre no idioma do navegador de quem visita, e o seletor **PT / EN / ES** no menu troca na hora. Para abrir direto em um idioma, use o endereço:
 
 | Idioma | Endereço |
 |---|---|
 | Português | [daniel-garcia-costa.github.io](https://daniel-garcia-costa.github.io/) |
-| English | [daniel-garcia-costa.github.io/en](https://daniel-garcia-costa.github.io/en/) |
-| Español | [daniel-garcia-costa.github.io/es](https://daniel-garcia-costa.github.io/es/) |
+| English | [daniel-garcia-costa.github.io/?lang=en](https://daniel-garcia-costa.github.io/?lang=en) |
+| Español | [daniel-garcia-costa.github.io/?lang=es](https://daniel-garcia-costa.github.io/?lang=es) |
 
-* 📄 **HTML, CSS e JavaScript puros**, sem frameworks: cada página é um arquivo único;
-* 🌗 Modo claro e modo escuro, que acompanham o aparelho;
+* 📄 **HTML, CSS e JavaScript puros**, sem frameworks: o site inteiro, nos três idiomas, é **um único arquivo**;
+* 🌗 **Modo claro e modo escuro**, com botão no menu (sol e lua). Começa pelo tema do aparelho e lembra a escolha;
 * 📱 Responsivo, do celular ao computador;
 * ♿ Acessível: navegação por teclado, foco visível e textos alternativos nas imagens;
 * 🔍 Galeria com zoom, usando o elemento nativo `<dialog>`.
@@ -191,10 +191,11 @@ O código do próprio portfólio, em **três idiomas**:
 
 ```text
 .
-├── index.html          # versão em português
-├── en/index.html       # versão em inglês
-├── es/index.html       # versão em espanhol
-└── img/                # exemplos de dashboards (thumb e full, em WebP)
+├── index.html                          # o portfólio inteiro, nos três idiomas
+├── Curriculo_Daniel_Garcia_Costa.pdf   # currículo para download
+├── en/index.html                       # redireciona para /?lang=en (links antigos)
+├── es/index.html                       # redireciona para /?lang=es (links antigos)
+└── img/                                # foto e exemplos de dashboards (WebP)
 ```
 
 ---
@@ -202,6 +203,7 @@ O código do próprio portfólio, em **três idiomas**:
 ## 📫 Contato
 
 <p>
+  <a href="https://wa.me/5521999283169?text=Ol%C3%A1%2C%20Daniel%21%20Vi%20o%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar."><img src="https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp"></a>
   <a href="https://www.linkedin.com/in/daniel-garcia-costa-471580202/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="https://github.com/Daniel-Garcia-Costa"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
 </p>

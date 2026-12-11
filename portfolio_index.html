@@ -6,6 +6,8 @@
 <title>Daniel Garcia Costa | Analista de Business Intelligence</title>
 <meta name="description" content="Portfólio de Daniel Garcia Costa, analista de BI com Power BI, DAX, SQL (BigQuery) e Python. Projetos, experiência e contato.">
 <meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("tema");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}</script>
+<script>(function(){try{var d=document.documentElement,q=(location.search.match(/[?&]lang=(pt|en|es)\b/)||[])[1],s=localStorage.getItem("idioma"),n=(navigator.language||"pt").toLowerCase(),l=q||((s==="pt"||s==="en"||s==="es")?s:(n.indexOf("es")===0?"es":(n.indexOf("pt")===0?"pt":"en")));if(l!=="pt"){d.className+=" swap";}}catch(e){}})();</script>
 <style>
 :root {
   --bg: #F2F6F6;
@@ -19,9 +21,12 @@
   --blue: #2F6FA3;
   --link: #0E5F8A;
   --focus: #A87A12;
+  --glow: rgba(14, 74, 85, .12);
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #0B0C0D;
     --surface: #151719;
     --ink: #ECEFF0;
@@ -33,7 +38,23 @@
     --blue: #7DB4E0;
     --link: #8FC1EE;
     --focus: #E2B93B;
+    --glow: rgba(156, 196, 236, .16);
   }
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0B0C0D;
+    --surface: #151719;
+    --ink: #ECEFF0;
+    --muted: #A1A9AD;
+    --line: #2A2E31;
+    --petrol: #9CC4EC;
+    --gold: #E2B93B;
+    --gold-soft: #2E2813;
+    --blue: #7DB4E0;
+    --link: #8FC1EE;
+    --focus: #E2B93B;
+    --glow: rgba(156, 196, 236, .16);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -281,24 +302,175 @@ button.link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px
 .countries { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
 .countries b { color: var(--ink); font-weight: 600; }
 
+/* ---------- Sobre mim ---------- */
+.about { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 56px; align-items: start; }
+.eyebrow { font-size: 15px; font-weight: 600; color: var(--muted); margin: 0 0 8px; }
+.about h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 24px; font-weight: 750; }
+.about .lead-p { font-size: 1.2rem; line-height: 1.55; color: var(--ink); margin: 0 0 18px; }
+.about .txt p { margin: 0 0 16px; color: var(--muted); }
+.about .side { display: grid; gap: 18px; }
+.icard { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px; }
+.icard header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.icard .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--gold-soft); color: var(--petrol); display: grid; place-items: center; flex: none; }
+.icard .ico svg { width: 22px; height: 22px; }
+.icard h3 { margin: 0; font-size: 1.15rem; }
+.deg { padding: 14px 0; border-top: 1px solid var(--line); }
+.deg:first-of-type { border-top: 0; padding-top: 0; }
+.deg b { display: block; font-size: 1.02rem; line-height: 1.35; }
+.deg span { display: block; color: var(--muted); font-size: 15px; }
+.deg small { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+.lang-row { display: grid; grid-template-columns: 1fr auto minmax(86px, auto); gap: 14px; align-items: center; padding: 8px 0; }
+.lang-row b { font-weight: 650; }
+.dots { display: inline-flex; gap: 6px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.dots i.on { background: var(--petrol); }
+.lang-row span { text-align: right; color: var(--muted); font-size: 15px; }
+@media (max-width: 820px) { .about { grid-template-columns: minmax(0, 1fr); gap: 32px; } .about > *, .icard { min-width: 0; } .icard { padding: 20px 20px; } .lang-row { grid-template-columns: minmax(0, 1fr) auto auto; } }
+
+/* ---------- Folga para o menu fixo ao navegar pelas âncoras ---------- */
+section[id] { scroll-margin-top: 72px; }
+@media (max-width: 700px) { section[id] { scroll-margin-top: 132px; } }
+
+/* ---------- Experiência em cartões ---------- */
+.xps { position: relative; display: grid; gap: 24px; padding-left: 44px; }
+.xps::before { content: ""; position: absolute; left: 6px; top: 14px; bottom: 14px; width: 2px; background: var(--line); }
+.xp { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px; }
+.xp::before { content: ""; position: absolute; left: -44px; top: 26px; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; background: var(--bg); border: 3px solid var(--petrol); }
+.xp:first-child::before { background: var(--gold); border-color: var(--gold); }
+.xp-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+.xp-date { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.xp-date svg { width: 16px; height: 16px; color: var(--petrol); flex: none; }
+.xp-dur { font-size: 12.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; }
+.xp h3 { margin: 0 0 2px; font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; }
+.xp-promo { margin: 0 0 4px; font-size: 14px; color: var(--muted); }
+.xp-co { margin: 0 0 14px; font-size: 15.5px; color: var(--muted); }
+.xp-co b { color: var(--petrol); font-weight: 650; }
+.xp ul:not(.stack) { margin: 0 0 16px; padding-left: 1.1em; }
+.xp li { margin-bottom: 8px; }
+.xp .stack { margin: 0; }
+.xp-sum { margin: 0 0 4px; color: var(--ink); }
+.xp-h { margin: 22px 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.xp ol.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; counter-reset: st; }
+.xp ol.steps li { counter-increment: st; display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 10px 12px; font-size: 14.5px; line-height: 1.35; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.xp ol.steps li::before { content: counter(st); flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--petrol); color: var(--bg); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.xp-projs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.xp-proj { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.xp-proj-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 4px; }
+.xp-proj-h b { font-size: 1.08rem; }
+.xp-proj-h .sector { font-size: 12.5px; font-weight: 600; background: var(--gold-soft); color: var(--ink); border-radius: 999px; padding: 1px 10px; }
+.xp-proj p { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
+.xp .xp-proj ul { margin: 0 0 10px; padding-left: 1.1em; font-size: 15px; }
+.xp .xp-proj li { margin-bottom: 5px; }
+.xp-countries { margin: 14px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.xp-countries b { color: var(--ink); font-weight: 600; }
+@media (max-width: 820px) { .xp-projs { grid-template-columns: 1fr; } }
+@media (max-width: 820px) {
+  .xps { padding-left: 30px; }
+  .xp::before { left: -30px; }
+  .xp { padding: 20px 18px; }
+}
+
+/* ---------- Projetos: clientes primeiro, depois os pessoais ---------- */
+.appbox.proj-first { margin-top: 0; padding-top: 0; border-top: 0; }
+.proj-name { margin: 0 0 24px; color: var(--muted); }
+.proj-name b { color: var(--ink); }
+
+/* ---------- Competências: cartões + painel de detalhes ---------- */
+.sk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: start; }
+.sk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sk-btn { display: flex; align-items: center; gap: 12px; text-align: left; font: inherit; font-weight: 600; font-size: 15px; line-height: 1.25; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 12px; padding: 11px 12px; cursor: pointer; }
+.sk-btn:hover { border-color: var(--petrol); }
+.sk-btn[aria-pressed="true"] { border-color: var(--petrol); background: var(--gold-soft); }
+.sk-ico { flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 12.5px; font-weight: 800; letter-spacing: .02em; background: var(--gold-soft); color: var(--petrol); }
+.sk-btn[aria-pressed="true"] .sk-ico { background: var(--petrol); color: var(--bg); }
+.sk-panels { scroll-margin-top: 140px; }
+.sk-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px 28px; }
+.sk-panel[hidden] { display: none; }
+.sk-panel h3 { margin: 0 0 8px; font-size: 1.5rem; letter-spacing: -0.01em; }
+.sk-panel > p { margin: 0 0 6px; color: var(--muted); }
+.sk-panel h4 { margin: 20px 0 8px; font-size: 14px; font-weight: 650; color: var(--petrol); }
+.sk-panel .stack { margin: 0; }
+.sk-proj { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.sk-chip { display: inline-block; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
+button.sk-chip:hover, a.sk-chip:hover { border-color: var(--petrol); color: var(--petrol); }
+.sk-chip.static { cursor: default; font-weight: 500; }
+@media (max-width: 820px) { .sk { grid-template-columns: 1fr; } .sk-panel { padding: 22px 20px; } }
+@media (max-width: 560px) { .sk-btn { gap: 9px; padding: 10px 9px; font-size: 14px; } .sk-btn span:last-child { min-width: 0; overflow-wrap: anywhere; } .sk-ico { width: 34px; height: 34px; font-size: 11.5px; } }
+
+/* ---------- Tema claro/escuro (botão no menu) ---------- */
+.theme { display: flex; align-items: center; margin-left: 4px; }
+.theme button { width: 38px; height: 38px; padding: 0; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.theme button:hover { border-color: var(--petrol); }
+.theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme .sun { display: none; }
+html[data-theme="dark"] .theme .sun { display: block; }
+html[data-theme="dark"] .theme .moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .theme .sun { display: block; }
+  html:not([data-theme="light"]) .theme .moon { display: none; }
+}
+
+/* ---------- Contato em cartão grande ---------- */
+section.contact { border-top: 0; padding: 32px 0 72px; }
+.cbox { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; align-items: center; padding: 56px 60px; border: 1px solid var(--line); border-radius: 32px; background: radial-gradient(120% 120% at 0% 0%, var(--glow), transparent 55%), var(--surface); }
+.cbox h2 { font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 18px; font-weight: 750; }
+.cbox p { margin: 0; color: var(--muted); max-width: 34em; }
+.clinks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.clinks a { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg); color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s; }
+.clinks a:hover { border-color: var(--petrol); transform: translateY(-1px); }
+.clinks .ci { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; }
+.clinks .ci svg { width: 20px; height: 20px; }
+.clinks .txt { min-width: 0; }
+.clinks b { font-weight: 700; font-size: 1.05rem; }
+.clinks .sub { color: var(--muted); font-size: 15px; }
+.clinks .ar { margin-left: auto; flex: none; color: var(--muted); }
+.clinks .ar svg { width: 16px; height: 16px; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 820px) { .cbox { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 32px 22px; border-radius: 24px; } .clinks a { padding: 12px 14px; } }
+@media (max-width: 560px) { .clinks .sub { display: block; } }
+
+/* ---------- Rodapé ---------- */
+footer .foot { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+footer .copy { margin: 0; }
+footer .credit { margin: 4px 0 0; font-size: 13px; }
+.soc { display: flex; gap: 10px; }
+.soc a { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: grid; place-items: center; }
+.soc a:hover { border-color: var(--petrol); }
+.soc svg { width: 19px; height: 19px; }
+
+/* ---------- Seletor de idioma (PT / EN / ES) ---------- */
+.lang-sel { margin-left: 8px; }
+.lang-sel select { appearance: none; -webkit-appearance: none; font: inherit; font-weight: 650; font-size: 14px; color: var(--ink); height: 38px; padding: 0 30px 0 12px; border-radius: 10px; border: 1px solid var(--line); cursor: pointer;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238aa3a8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center; }
+.lang-sel select:hover { border-color: var(--petrol); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html.swap #app-root { visibility: hidden; animation: mostrar 0s 2s forwards; }
+@keyframes mostrar { to { visibility: visible; } }
+
 /* ---------- Botão do currículo ---------- */
 .btn svg { width: 18px; height: 18px; vertical-align: -3px; margin-right: 8px; }
 </style>
+<link rel="alternate" hreflang="pt-BR" href="https://daniel-garcia-costa.github.io/">
+<link rel="alternate" hreflang="en" href="https://daniel-garcia-costa.github.io/?lang=en">
+<link rel="alternate" hreflang="es" href="https://daniel-garcia-costa.github.io/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://daniel-garcia-costa.github.io/">
+
 </head>
 <body>
-
+<div id="app-root">
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#topo">Daniel Garcia Costa</a>
     <nav aria-label="Seções">
       <ul>
-        <li><a href="#projeto">Projetos</a></li>
+        <li><a href="#sobre">Sobre</a></li>
         <li><a href="#experiencia">Experiência</a></li>
-        <li><a href="#ferramentas">Ferramentas</a></li>
+        <li><a href="#projeto">Projetos</a></li>
+        <li><a href="#ferramentas">Competências</a></li>
         <li><a href="#ia">IA</a></li>
         <li><a href="#contato">Contato</a></li>
-        <li class="lang"><a href="en/" hreflang="en" lang="en" title="English" aria-label="English">EN</a></li>
-        <li class="lang"><a href="es/" hreflang="es" lang="es" title="Español" aria-label="Español">ES</a></li>
+        <li class="lang-sel"><label class="sr-only" for="lang">Idioma</label><select id="lang" aria-label="Idioma"><option value="pt" selected>PT</option><option value="en">EN</option><option value="es">ES</option></select></li>
+      
+        <li class="theme"><button type="button" id="theme" data-to-light="Mudar para o tema claro" data-to-dark="Mudar para o tema escuro" aria-label="Mudar para o tema escuro" title="Mudar para o tema escuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></li>
       </ul>
     </nav>
   </div>
@@ -328,12 +500,74 @@ button.link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px
   </div>
 </div>
 
+<section id="sobre">
+  <div class="wrap about">
+    <div class="txt">
+      <p class="eyebrow">Sobre mim</p>
+      <h2>Entendo o negócio antes de desenhar o painel</h2>
+      <p class="lead-p">Sou analista de dados e BI, formado em Engenharia de Produção, com MBA em Supply Chain e Logística e pós-graduação em Análise de Dados. Essa base me ajuda a falar a língua do negócio em processos como compras e pagamentos, vendas e recebimentos, contabilidade, RH e contratos.</p>
+      <p>Nos projetos, participo desde o levantamento de requisitos e os mockups com as áreas usuárias até a entrega e a sustentação. Construo dashboards em Power BI com DAX, organizo as camadas analíticas com SQL no Google BigQuery e valido os dados e as regras antes de o painel entrar em uso.</p><p>No meu projeto pessoal do Brasileirão, fiz o caminho inteiro: extração de dados por API em Power Query M, modelagem dimensional, 60 medidas DAX e um app que se instala no celular.</p>
+    </div>
+    <div class="side">
+      <div class="icard"><header><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/></svg></span><h3>Formação acadêmica</h3></header><div class="deg"><b>Pós-graduação em Análise de Dados</b><span>Descomplica Faculdade Digital</span><small>Nov/2024 a Nov/2025</small></div><div class="deg"><b>MBA em Supply Chain Management e Logística</b><span>Descomplica Faculdade Digital</span><small>Nov/2023 a Nov/2024</small></div><div class="deg"><b>Bacharelado em Engenharia de Produção</b><span>Centro Universitário UniCarioca</span><small>Jul/2017 a Dez/2022</small></div></div>
+      <div class="icard"><header><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg></span><h3>Idiomas</h3></header><div class="lang-row"><b>Português</b><span class="dots" role="img" aria-label="Nível 5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>Nativo</span></div><div class="lang-row"><b>Inglês</b><span class="dots" role="img" aria-label="Nível 3 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span>Intermediário</span></div><div class="lang-row"><b>Espanhol</b><span class="dots" role="img" aria-label="Nível 4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span>Avançado</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <h2 class="sec">Experiência</h2>
+    <p class="intro">Os dashboards dos clientes são privados, por isso aqui não há capturas de tela. Posso explicar cada projeto em conversa, e há <a href="#exemplos">exemplos ilustrativos com dados fictícios</a> mais abaixo.</p>
+
+    <div class="xps">
+      <article class="xp">
+        <div class="xp-top"><span class="xp-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>jun 2024 — hoje</span><span class="xp-dur" data-from="2024-06" data-to="">2 anos e 7 meses</span></div>
+        <h3>Analista de Business Intelligence Pleno</h3>
+        <p class="xp-co"><b>Accenture</b> · Rio de Janeiro</p>
+        <p class="xp-sum">Atuo em projetos de BI de ponta a ponta para grandes clientes: do levantamento de requisitos e dos mockups até a entrega, a apresentação executiva e a sustentação dos dashboards. Os projetos foram usados em 9 países.</p>
+        <h4 class="xp-h">Responsabilidades</h4><ul><li>Levantamento de requisitos e definição de regras de negócio com as áreas usuárias.</li><li>Mockups e validação funcional com as áreas usuárias.</li><li>Desenvolvimento de dashboards em Power BI, com medidas DAX e ajustes de modelagem.</li><li>SQL no Google BigQuery: criação e manutenção de views, validação de dados e organização das camadas analíticas.</li><li>Apresentações executivas das melhorias entregues.</li><li>Gestão das atualizações no portal de visualização e sustentação dos dashboards.</li></ul>
+        <h4 class="xp-h">Como conduzo um projeto</h4><ol class="steps"><li>Requisitos</li><li>Regras de negócio e mockups</li><li>Camadas analíticas (SQL)</li><li>Modelo e medidas (Power BI + DAX)</li><li>Validação de dados e funcional</li><li>Apresentação executiva</li><li>Sustentação</li></ol>
+        <h4 class="xp-h">Projetos em que atuei</h4><div class="xp-projs"><div class="xp-proj"><div class="xp-proj-h"><b>Novonor</b><span class="sector">Construção</span></div><p>Projeto greenfield, do zero</p><ul><li>Definição de regras de negócio e mockups com as áreas usuárias.</li><li>Desenvolvimento dos dashboards desde o início do projeto.</li><li>SQL no Google BigQuery para criar e manter views.</li><li>Validação de dados e organização das camadas analíticas.</li></ul><button type="button" class="link" data-open="m-novonor">Ver detalhes</button></div><div class="xp-proj"><div class="xp-proj-h"><b>TIM</b><span class="sector">Telecomunicações</span></div><p>Prevenção a fraudes</p><ul><li>Desenvolvimento do dashboard de bloqueios, ajustes e ativação de planos.</li><li>Visuais e melhorias analíticas para apoiar a equipe de prevenção a fraudes.</li></ul><button type="button" class="link" data-open="m-tim">Ver detalhes</button></div><div class="xp-proj"><div class="xp-proj-h"><b>KOF Coca-Cola</b><span class="sector">Bebidas</span></div><p>Source to Contract e Procure to Pay</p><ul><li>Análise e definição funcional.</li><li>Mockups e dashboards de Source to Contract e Procure to Pay.</li><li>Validações funcionais com as equipes da Colômbia e do México.</li></ul><button type="button" class="link" data-open="m-kof">Ver detalhes</button></div><div class="xp-proj"><div class="xp-proj-h"><b>Alpargatas</b><span class="sector">Bens de consumo</span></div><p>Dashboards por torre de processo</p><ul><li>Criação, melhoria e manutenção de dashboards.</li><li>Medidas DAX e ajustes de modelagem.</li><li>Apresentações executivas das melhorias entregues.</li><li>Gestão das atualizações no portal de visualização.</li></ul><button type="button" class="link" data-open="m-alpargatas">Ver detalhes</button></div></div>
+        <h4 class="xp-h">Ferramentas</h4>
+        <ul class="stack"><li>Power BI</li><li>DAX</li><li>SQL</li><li>Google BigQuery</li><li>Modelagem de dados</li><li>Mockups</li><li>Análise funcional</li></ul>
+        <p class="xp-countries"><b>Em uso em 9 países:</b> Argentina · Brasil · Colômbia · Costa Rica · Guatemala · México · Nicarágua · Panamá · Uruguai</p>
+      </article>
+      <article class="xp">
+        <div class="xp-top"><span class="xp-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>mar 2021 — mai 2024</span><span class="xp-dur" data-from="2021-03" data-to="2024-05">3 anos e 3 meses</span></div>
+        <h3>Assistente Administrativo</h3><p class="xp-promo">Promovido de Auxiliar Administrativo (mar 2021 a jun 2022)</p>
+        <p class="xp-co"><b>BAP Administração de Bens</b></p>
+        <ul><li>Elaboração de planilhas, dashboards e KPIs mensais para monitorar o desempenho e propor melhorias de processos.</li><li>Auditorias internas focadas em controles e riscos, com apresentação dos resultados à gerência.</li><li>Gestão de pagamentos administrativos, conciliações, balancetes mensais e registro de faturas no sistema contábil.</li><li>Cadastro de fornecedores e contratos, renegociação de contratos e apoio à gestão em metas orçamentárias e propostas a clientes.</li></ul>
+        <ul class="stack"><li>Planilhas</li><li>KPIs</li><li>Dashboards</li><li>Auditoria interna</li><li>Conciliações</li></ul>
+      </article>
+      <article class="xp">
+        <div class="xp-top"><span class="xp-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>out 2019 — fev 2021</span><span class="xp-dur" data-from="2019-10" data-to="2021-02">1 ano e 5 meses</span></div>
+        <h3>Auxiliar de Logística</h3>
+        <p class="xp-co"><b>American Airlines</b></p>
+        <ul><li>Contagens de estoque para conciliar o inventário físico com o sistema.</li><li>Coordenação do recebimento e da devolução de materiais e relatórios logísticos.</li></ul>
+        <ul class="stack"><li>Controle de estoque</li><li>Conciliação de inventário</li><li>Relatórios logísticos</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="projeto">
   <div class="wrap">
-    <h2 class="sec">Brasileirão Série A: dashboard analítico</h2>
-    <p class="intro">Um projeto pessoal para responder uma pergunta simples: dá para analisar o campeonato sem depender de um CSV que envelhece?</p>
-
-    <div class="project">
+    <h2 class="sec">Projetos</h2>
+    <div class="appbox proj-first" id="clientes">
+      <h3 class="sub">Projetos em clientes</h3>
+      <p class="intro">Os dashboards são privados, então não mostro capturas deles. Cada cartão abre os detalhes: contexto, o que eu fiz e as ferramentas.</p>
+      <ul class="pcards">
+          <li class="pcard"><span class="sector">Construção</span><h4>Novonor: Projeto greenfield, do zero</h4><p>Regras de negócio, mockups e dashboards desde o início, com SQL no Google BigQuery.</p><ul class="stack"><li>Power BI</li><li>SQL</li><li>Google BigQuery</li><li>Mockups</li></ul><button type="button" class="more" data-open="m-novonor" aria-haspopup="dialog">Ver detalhes</button></li>
+          <li class="pcard"><span class="sector">Telecomunicações</span><h4>TIM: Prevenção a fraudes</h4><p>Dashboard estratégico de bloqueios, ajustes e ativação de planos para a equipe de prevenção a fraudes.</p><ul class="stack"><li>Power BI</li><li>Dashboards estratégicos</li></ul><button type="button" class="more" data-open="m-tim" aria-haspopup="dialog">Ver detalhes</button></li>
+          <li class="pcard"><span class="sector">Bebidas</span><h4>KOF Coca-Cola: Source to Contract e Procure to Pay</h4><p>Da análise funcional aos mockups e dashboards, com validações junto a equipes de dois países.</p><ul class="stack"><li>Power BI</li><li>Análise funcional</li><li>Mockups</li></ul><button type="button" class="more" data-open="m-kof" aria-haspopup="dialog">Ver detalhes</button></li>
+          <li class="pcard"><span class="sector">Bens de consumo</span><h4>Alpargatas: Dashboards por torre de processo</h4><p>Criação, melhoria e manutenção de dashboards em Power BI para as torres de PTP, OTC, RTR e HTR.</p><ul class="stack"><li>Power BI</li><li>DAX</li><li>Modelagem de dados</li></ul><button type="button" class="more" data-open="m-alpargatas" aria-haspopup="dialog">Ver detalhes</button></li>
+          </ul>
+    </div>
+    <div class="appbox" id="pessoais">
+      <h3 class="sub">Projetos pessoais</h3>
+      <p class="proj-name"><b>Brasileirão Série A</b> · dashboard em Power BI e app interativo</p>
+<div class="project">
       <div>
         <h3>Um modelo que se atualiza com a temporada</h3>
         <p>Dashboard em Power BI com três temporadas (2024 a 2026). Os dados chegam da API do football-data.org por Power Query M, e o modelo se atualiza sem trabalho manual.</p>
@@ -378,82 +612,20 @@ button.link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px
     <div class="project appbox" id="app">
       <div>
         <h3>App interativo: o dashboard no navegador e no celular</h3>
-        <p>Para quem não tem Power BI, refiz as cinco telas como um app web. Dá para trocar de temporada, escolher um clube e acompanhar a campanha dele rodada a rodada, tudo no navegador.</p>
-        <p>É um arquivo único em HTML, CSS e JavaScript, sem bibliotecas de gráficos: os gráficos são desenhados em SVG. No celular o layout muda e o menu vai para a parte de baixo da tela, como num aplicativo.</p>
-        <ul class="stack" aria-label="Tecnologias do app">
-          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li><li>PWA</li><li>Python</li>
-        </ul>
+        <p>Para quem não tem Power BI, refiz as cinco telas como um app web. Dá para trocar de temporada, escolher um clube e acompanhar a campanha dele rodada a rodada, tudo no navegador. (A interface do app está em português.)</p>
+        <ul class="stack" aria-label="Tecnologias do app"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li><li>PWA</li><li>Python</li></ul>
         <div class="actions">
           <a class="btn primary" href="https://daniel-garcia-costa.github.io/brasileirao/app.html">Abrir o app</a>
           <a class="btn ghost" href="https://github.com/Daniel-Garcia-Costa/brasileirao">Ver o código no GitHub</a>
         </div>
       </div>
-
       <div>
         <h3>O que ele faz</h3>
-        <ul class="findings">
-          <li><b>Filtra por temporada e por clube.</b> São três temporadas e 27 clubes, com classificação, últimos jogos, saldo de gols e o mapa de resultados rodada a rodada.</li>
-          <li><b>Instala no celular.</b> Funciona em tela cheia e abre mesmo sem internet depois da primeira visita.</li>
-          <li><b>Bate com o dashboard.</b> Conferi os números do app contra os do Power BI: classificação, gols, artilharia e mando de campo.</li>
-        </ul>
+        <ul class="findings"><li><b>Filtra por temporada e por clube.</b> São três temporadas e 27 clubes, com classificação, últimos jogos, saldo de gols e o mapa de resultados rodada a rodada.</li><li><b>Instala no celular.</b> Funciona em tela cheia e abre mesmo sem internet depois da primeira visita.</li></ul>
+        <h3 style="margin-top:26px">Como foi criado</h3>
+        <ol class="findings"><li><b>Dados.</b> Exportei do meu modelo no Power BI as tabelas de partidas (duas linhas por jogo), clubes e artilharia, e as embuti no app.</li><li><b>Cálculo.</b> A classificação e os indicadores são calculados no navegador, com os mesmos critérios de desempate da CBF que usei no DAX.</li><li><b>Visual.</b> Um único arquivo em HTML, CSS e JavaScript, com os gráficos desenhados em SVG e sem bibliotecas de gráficos. Publicado no GitHub Pages.</li><li><b>Celular.</b> Layout próprio, com o menu embaixo, instalável como aplicativo (PWA) e com uso offline depois da primeira visita.</li><li><b>Apoio de IA.</b> Desenvolvi o app com o apoio do Claude, que escreveu o código a partir do que eu pedia. Eu defini o que cada tela deveria responder e revisei o resultado.</li><li><b>Conferência.</b> Comparei os números do app com os do Power BI: classificação, gols, artilharia e mando de campo.</li></ol>
       </div>
     </div>
-
-    <div class="appbox" id="clientes">
-      <h3 class="sub">Projetos em clientes</h3>
-      <p class="intro">Os dashboards são privados, então não mostro capturas deles. Cada cartão abre os detalhes: contexto, o que eu fiz e as ferramentas.</p>
-      <ul class="pcards">
-          <li class="pcard"><span class="sector">Bens de consumo</span><h4>Alpargatas: Dashboards por torre de processo</h4><p>Criação, melhoria e manutenção de dashboards em Power BI para as torres de PTP, OTC, RTR e HTR.</p><ul class="stack"><li>Power BI</li><li>DAX</li><li>Modelagem de dados</li></ul><button type="button" class="more" data-open="m-alpargatas" aria-haspopup="dialog">Ver detalhes</button></li>
-          <li class="pcard"><span class="sector">Telecomunicações</span><h4>TIM: Prevenção a fraudes</h4><p>Dashboard estratégico de bloqueios, ajustes e ativação de planos para a equipe de prevenção a fraudes.</p><ul class="stack"><li>Power BI</li><li>Dashboards estratégicos</li></ul><button type="button" class="more" data-open="m-tim" aria-haspopup="dialog">Ver detalhes</button></li>
-          <li class="pcard"><span class="sector">Construção</span><h4>Novonor: Projeto greenfield, do zero</h4><p>Regras de negócio, mockups e dashboards desde o início, com SQL no Google BigQuery.</p><ul class="stack"><li>Power BI</li><li>SQL</li><li>Google BigQuery</li><li>Mockups</li></ul><button type="button" class="more" data-open="m-novonor" aria-haspopup="dialog">Ver detalhes</button></li>
-          <li class="pcard"><span class="sector">Bebidas</span><h4>KOF Coca-Cola: Source to Contract e Procure to Pay</h4><p>Da análise funcional aos mockups e dashboards, com validações junto a equipes de dois países.</p><ul class="stack"><li>Power BI</li><li>Análise funcional</li><li>Mockups</li></ul><button type="button" class="more" data-open="m-kof" aria-haspopup="dialog">Ver detalhes</button></li>
-          </ul>
-    </div>
-  </div>
-</section>
-
-<section id="experiencia">
-  <div class="wrap">
-    <h2 class="sec">Experiência</h2>
-    <p class="intro">Os dashboards dos clientes são privados, por isso aqui não há capturas de tela. Posso explicar cada projeto em conversa, e há <a href="#exemplos">exemplos ilustrativos com dados fictícios</a> mais abaixo.</p>
-
-    <div class="jobs">
-      <div class="job">
-        <div class="when">Jun/2024 até hoje</div>
-        <div>
-          <h3>Analista de Business Intelligence Pleno</h3>
-          <p class="where">Accenture, Rio de Janeiro</p>
-          <ul>
-            <li><b>Alpargatas:</b> criação, melhoria e manutenção de dashboards nas torres de PTP, OTC, RTR e HTR, além de apresentações executivas das melhorias.</li>
-            <li><b>TIM (Fraude):</b> dashboard estratégico de bloqueios, ajustes e ativação de planos para a equipe de prevenção a fraudes.</li>
-            <li><b>Novonor (Greenfield):</b> regras de negócio, mockups e dashboards desde o início, com views em SQL no Google BigQuery para validar dados e organizar as camadas analíticas.</li>
-            <li><b>KOF Coca-Cola:</b> da análise funcional aos dashboards de Source to Contract e Procure to Pay, com validações junto às equipes da Colômbia e do México.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="job">
-        <div class="when">Mar/2021 a Mai/2024</div>
-        <div>
-          <h3>Assistente Administrativo (antes, Auxiliar)</h3>
-          <p class="where">BAP Administração de Bens</p>
-          <ul>
-            <li>Planilhas, dashboards e KPIs mensais para monitorar desempenho e propor melhorias.</li>
-            <li>Auditorias internas de controles e riscos, pagamentos, conciliações e balancetes.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="job">
-        <div class="when">Out/2019 a Fev/2021</div>
-        <div>
-          <h3>Auxiliar de Logística</h3>
-          <p class="where">American Airlines</p>
-          <ul>
-            <li>Contagens de estoque para conciliar inventário físico e sistema, e relatórios de resultados logísticos.</li>
-          </ul>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -515,20 +687,24 @@ button.link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px
 
 <section id="ferramentas">
   <div class="wrap">
-    <h2 class="sec">Ferramentas e método</h2>
-    <p class="intro">Escolha uma ferramenta para ver onde eu usei.</p>
-    <div class="skills2">
-      <div class="chips" role="group" aria-label="Ferramentas e método"><button type="button" class="chip" data-skill="powerbi" aria-pressed="false">Power BI</button><button type="button" class="chip" data-skill="dax" aria-pressed="false">DAX</button><button type="button" class="chip" data-skill="pq" aria-pressed="false">Power Query M</button><button type="button" class="chip" data-skill="sql" aria-pressed="false">SQL e BigQuery</button><button type="button" class="chip" data-skill="python" aria-pressed="false">Python</button><button type="button" class="chip" data-skill="api" aria-pressed="false">APIs REST</button><button type="button" class="chip" data-skill="model" aria-pressed="false">Modelagem dimensional</button><button type="button" class="chip" data-skill="req" aria-pressed="false">Requisitos e mockups</button><button type="button" class="chip" data-skill="proc" aria-pressed="false">Processos de negócio</button></div>
-      <div aria-live="polite">
-        <div class="skill-panel" id="sk-powerbi"><h3>Power BI</h3><p>Dashboards estratégicos e operacionais, relatórios executivos e gestão de portal de visualização.</p><p class="where-h">Onde usei</p><ul><li><button type="button" class="link" data-open="m-alpargatas">Alpargatas</button>: dashboards das torres PTP, OTC, RTR e HTR.</li><li><button type="button" class="link" data-open="m-tim">TIM</button>: dashboard de prevenção a fraudes.</li><li><button type="button" class="link" data-open="m-novonor">Novonor</button>: dashboards do projeto greenfield.</li><li><button type="button" class="link" data-open="m-kof">KOF Coca-Cola</button>: Source to Contract e Procure to Pay.</li><li><a href="#projeto">Brasileirão Série A</a>: dashboard de 5 páginas sobre 3 temporadas.</li></ul></div>
-        <div class="skill-panel" id="sk-dax"><h3>DAX</h3><p>Escrita e depuração de medidas, com revisão minha sobre o que a IA sugere.</p><p class="where-h">Onde usei</p><ul><li><button type="button" class="link" data-open="m-alpargatas">Alpargatas</button>: medidas DAX e ajustes de modelagem.</li><li><a href="#projeto">Brasileirão Série A</a>: 60 medidas, incluindo um índice único que reproduz os quatro critérios de desempate da classificação oficial.</li></ul></div>
-        <div class="skill-panel" id="sk-pq"><h3>Power Query M</h3><p>Extração e transformação de dados.</p><p class="where-h">Onde usei</p><ul><li><a href="#projeto">Brasileirão Série A</a>: extração da API do football-data.org, pronta para atualização agendada.</li></ul></div>
-        <div class="skill-panel" id="sk-sql"><h3>SQL e Google BigQuery</h3><p>Criação e manutenção de views, validação de dados e organização das camadas analíticas.</p><p class="where-h">Onde usei</p><ul><li><button type="button" class="link" data-open="m-novonor">Novonor</button>: views no Google BigQuery e camadas analíticas do projeto.</li></ul></div>
-        <div class="skill-panel" id="sk-python"><h3>Python</h3><p>Automação e geração de material visual em código.</p><p class="where-h">Onde usei</p><ul><li><a href="#projeto">Brasileirão Série A</a>: identidade visual (capas, ícones e marca) gerada com Pillow e preparação dos dados do app interativo.</li></ul></div>
-        <div class="skill-panel" id="sk-api"><h3>APIs REST</h3><p>Consumo de APIs para trazer os dados direto da fonte.</p><p class="where-h">Onde usei</p><ul><li><a href="#projeto">Brasileirão Série A</a>: API do football-data.org.</li></ul></div>
-        <div class="skill-panel" id="sk-model"><h3>Modelagem dimensional</h3><p>Modelagem de dados e modelagem analítica.</p><p class="where-h">Onde usei</p><ul><li><a href="#projeto">Brasileirão Série A</a>: tabela de fatos com duas linhas por partida, o que simplifica as medidas DAX.</li><li><button type="button" class="link" data-open="m-alpargatas">Alpargatas</button>: ajustes de modelagem nos dashboards.</li></ul></div>
-        <div class="skill-panel" id="sk-req"><h3>Requisitos e mockups</h3><p>Levantamento de requisitos, definição de regras de negócio, mockups e validação funcional com as áreas usuárias.</p><p class="where-h">Onde usei</p><ul><li><button type="button" class="link" data-open="m-novonor">Novonor</button>: regras de negócio e mockups desde o início.</li><li><button type="button" class="link" data-open="m-kof">KOF Coca-Cola</button>: análise e definição funcional, mockups e validações com equipes de dois países.</li></ul></div>
-        <div class="skill-panel" id="sk-proc"><h3>Processos de negócio</h3><p>Procure to Pay, Order to Cash, Record to Report, Hire to Retire e Source to Contract.</p><p class="where-h">Onde usei</p><ul><li><button type="button" class="link" data-open="m-alpargatas">Alpargatas</button>: PTP, OTC, RTR e HTR.</li><li><button type="button" class="link" data-open="m-kof">KOF Coca-Cola</button>: Source to Contract e Procure to Pay.</li></ul></div>
+    <p class="eyebrow">Competências</p>
+    <h2 class="sec">Ferramentas, métodos e onde apliquei</h2>
+    <p class="intro">Escolha uma competência para ver o que eu faço com ela, as ferramentas que uso e os projetos em que apareceu.</p>
+    <div class="sk">
+      <div class="sk-grid" role="group" aria-label="Competências"><button type="button" class="sk-btn" data-sk="bi" aria-pressed="false"><span class="sk-ico" aria-hidden="true">BI</span><span>Power BI e DAX</span></button><button type="button" class="sk-btn" data-sk="sql" aria-pressed="false"><span class="sk-ico" aria-hidden="true">SQL</span><span>SQL e BigQuery</span></button><button type="button" class="sk-btn" data-sk="pq" aria-pressed="false"><span class="sk-ico" aria-hidden="true">M</span><span>Power Query M</span></button><button type="button" class="sk-btn" data-sk="py" aria-pressed="false"><span class="sk-ico" aria-hidden="true">PY</span><span>Python e APIs</span></button><button type="button" class="sk-btn" data-sk="md" aria-pressed="false"><span class="sk-ico" aria-hidden="true">MD</span><span>Modelagem de dados</span></button><button type="button" class="sk-btn" data-sk="rq" aria-pressed="false"><span class="sk-ico" aria-hidden="true">RQ</span><span>Requisitos e mockups</span></button><button type="button" class="sk-btn" data-sk="pr" aria-pressed="false"><span class="sk-ico" aria-hidden="true">PR</span><span>Processos de negócio</span></button><button type="button" class="sk-btn" data-sk="kp" aria-pressed="false"><span class="sk-ico" aria-hidden="true">KP</span><span>KPIs e qualidade de dados</span></button><button type="button" class="sk-btn" data-sk="doc" aria-pressed="false"><span class="sk-ico" aria-hidden="true">DOC</span><span>Documentação e melhoria</span></button><button type="button" class="sk-btn" data-sk="ia" aria-pressed="false"><span class="sk-ico" aria-hidden="true">IA</span><span>IA aplicada a dados</span></button><button type="button" class="sk-btn" data-sk="ct" aria-pressed="false"><span class="sk-ico" aria-hidden="true">CT</span><span>Controles e conciliações</span></button><button type="button" class="sk-btn" data-sk="wb" aria-pressed="false"><span class="sk-ico" aria-hidden="true">WB</span><span>Web e Git</span></button></div>
+      <div class="sk-panels" aria-live="polite">
+        <div class="sk-panel" id="skp-bi"><h3>Power BI e DAX</h3><p>Dashboards estratégicos e operacionais, relatórios executivos e gestão do portal de visualização. Medidas DAX escritas e depuradas, com ajustes de modelagem.</p><h4>Ferramentas e técnicas</h4><ul class="stack"><li>Power BI</li><li>DAX</li><li>Dashboards estratégicos</li><li>Relatórios executivos</li><li>Portal de visualização</li></ul><h4>Nos projetos</h4><ul class="sk-proj"><li><button type="button" class="sk-chip" data-open="m-novonor">Novonor</button></li><li><button type="button" class="sk-chip" data-open="m-tim">TIM</button></li><li><button type="button" class="sk-chip" data-open="m-kof">KOF Coca-Cola</button></li><li><button type="button" class="sk-chip" data-open="m-alpargatas">Alpargatas</button></li><li><a class="sk-chip" href="#pessoais">Brasileirão Série A</a></li></ul></div>
+        <div class="sk-panel" id="skp-sql"><h3>SQL e BigQuery</h3><p>Criação e manutenção de views no Google BigQuery, validação de dados e organização das camadas analíticas.</p><h4>Ferramentas e técnicas</h4><ul class="stack"><li>SQL</li><li>Google BigQuery</li><li>Views</li><li>Camadas analíticas</li></ul><h4>Nos projetos</h4><ul class="sk-proj"><li><button type="button" class="sk-chip" data-open="m-novonor">Novonor</button></li></ul></div>
+        <div class="sk-panel" id="skp-pq"><h3>Power Query M</h3><p>Extração e transformação de dados, incluindo o consumo de APIs com atualização agendada.</p><h4>Ferramentas e técnicas</h4><ul class="stack"><li>Power Query M</li><li>Web.Contents</li><li>Atualização agendada</li></ul><h4>Nos projetos</h4><ul class="sk-proj"><li><a class="sk-chip" href="#pessoais">Brasileirão Série A</a></li></ul></div>
+        <div class="sk-panel" id="skp-py"><h3>Python e APIs</h3><p>Automação, consumo de APIs REST e geração de material visual em código.</p><h4>Ferramentas e técnicas</h4><ul class="stack"><li>Python</li><li>Pillow</li><li>APIs REST</li></ul><h4>Nos projetos</h4><ul class="sk-proj"><li><a class="sk-chip" href="#pessoais">Brasileirão Série A</a></li><li><a class="sk-chip" href="#app">App do Brasileirão</a></li></ul></div>
+        <div class="sk-panel" id="skp-md"><h3>Modelagem de dados</h3><p>Modelagem dimensional e modelagem analítica: tabelas de fatos e dimensões pensadas para simplificar as medidas.</p><h4>Ferramentas e técnicas</h4><ul class="stack"><li>Modelagem dimensional</li><li>Tabela de fatos</li><li>Modelagem analítica</li></ul><h4>Nos projetos</h4><ul class="sk-proj"><li><button type="button" class="sk-chip" data-open="m-alpargatas">Alpargatas</button></li><li><a class="sk-chip" href="#pessoais">Brasileirão Série A</a></li></ul></div>
+        <div class="sk-panel" id="skp-rq"><h3>Requisitos e mockups</h3><p>Levantamento de requisitos, definição de regras de negócio, mockups e validação funcional com as áreas usuárias.</p><h4>Ferramentas e técnicas</h4><ul class="stack"><li>Requisitos</li><li>Regras de negócio</li><li>Mockups</li><li>Validação funcional</li><li>Análise funcional</li></ul><h4>Nos projetos</h4><ul class="sk-proj"><li><button type="button" class="sk-chip" data-open="m-novonor">Novonor</button></li><li><button type="button" class="sk-chip" data-open="m-kof">KOF Coca-Cola</button></li></ul></div>
+        <div class="sk-panel" id="skp-pr"><h3>Processos de negócio</h3><p>Visão de negócio nos processos PTP (Procure to Pay), OTC (Order to Cash), RTR (Record to Report), HTR (Hire to Retire) e STC (Source to Contract), construída pela Engenharia de Produção e pelo MBA em Supply Chain e Logística.</p><h4>Ferramentas e técnicas</h4><ul class="stack"><li>PTP</li><li>OTC</li><li>RTR</li><li>HTR</li><li>STC</li></ul><h4>Nos projetos</h4><ul class="sk-proj"><li><button type="button" class="sk-chip" data-open="m-kof">KOF Coca-Cola</button></li><li><button type="button" class="sk-chip" data-open="m-alpargatas">Alpargatas</button></li></ul></div>
+        <div class="sk-panel" id="skp-kp"><h3>KPIs e qualidade de dados</h3><p>Definição de indicadores, monitoramento de desempenho e validação dos dados antes de o painel entrar em uso.</p><h4>Ferramentas e técnicas</h4><ul class="stack"><li>KPIs</li><li>Validação de dados</li><li>Monitoramento de desempenho</li></ul><h4>Nos projetos</h4><ul class="sk-proj"><li><button type="button" class="sk-chip" data-open="m-novonor">Novonor</button></li><li><a class="sk-chip" href="#experiencia">BAP Administração de Bens</a></li><li><a class="sk-chip" href="#app">App do Brasileirão</a></li></ul></div>
+        <div class="sk-panel" id="skp-doc"><h3>Documentação e melhoria</h3><p>Documentação de regras de negócio e dos limites dos dados, melhoria de processos e a metodologia MAPA de análise e solução de problemas, além do White Belt em Lean Six Sigma.</p><h4>Ferramentas e técnicas</h4><ul class="stack"><li>Documentação</li><li>Melhoria de processos</li><li>MAPA</li><li>Lean Six Sigma (White Belt)</li></ul><h4>Nos projetos</h4><ul class="sk-proj"><li><a class="sk-chip" href="#pessoais">Brasileirão Série A</a></li><li><a class="sk-chip" href="#experiencia">BAP Administração de Bens</a></li></ul></div>
+        <div class="sk-panel" id="skp-ia"><h3>IA aplicada a dados</h3><p>Uso de Claude e ChatGPT para escrever e depurar medidas DAX, montar e revisar consultas SQL e documentar regras de negócio. Criação de Claude Skills para estruturar fluxos especializados. O resultado é sempre revisado por mim.</p><h4>Ferramentas e técnicas</h4><ul class="stack"><li>Claude</li><li>ChatGPT</li><li>Claude Skills</li><li>DAX</li><li>SQL</li></ul><h4>Nos projetos</h4><ul class="sk-proj"><li><a class="sk-chip" href="#app">App do Brasileirão</a></li></ul></div>
+        <div class="sk-panel" id="skp-ct"><h3>Controles e conciliações</h3><p>Planilhas, conciliações, balancetes mensais, auditorias internas de controles e riscos e contagens de estoque conciliadas com o sistema.</p><h4>Ferramentas e técnicas</h4><ul class="stack"><li>Planilhas</li><li>Conciliações</li><li>Balancetes</li><li>Auditoria interna</li><li>Controle de estoque</li></ul><h4>Nos projetos</h4><ul class="sk-proj"><li><a class="sk-chip" href="#experiencia">BAP Administração de Bens</a></li><li><a class="sk-chip" href="#experiencia">American Airlines</a></li></ul></div>
+        <div class="sk-panel" id="skp-wb"><h3>Web e Git</h3><p>HTML, CSS e JavaScript para publicar projetos na web, e Git e GitHub para versionar e hospedar no GitHub Pages.</p><h4>Ferramentas e técnicas</h4><ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li><li>PWA</li><li>Git</li><li>GitHub Pages</li></ul><h4>Nos projetos</h4><ul class="sk-proj"><li><a class="sk-chip" href="#app">App do Brasileirão</a></li><li><span class="sk-chip static">Este portfólio</span></li></ul></div>
         </div>
     </div>
   </div>
@@ -555,26 +731,14 @@ button.link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px
   </div>
 </section>
 
-<section id="formacao">
-  <div class="wrap">
-    <h2 class="sec">Formação</h2>
-    <ul class="edu">
-      <li><span>Pós-graduação em Análise de Dados, Descomplica</span><span class="d">Nov/2024 a Nov/2025</span></li>
-      <li><span>MBA em Supply Chain Management e Logística, Descomplica</span><span class="d">Nov/2023 a Nov/2024</span></li>
-      <li><span>Bacharelado em Engenharia de Produção, UniCarioca</span><span class="d">Jul/2017 a Dez/2022</span></li>
-    </ul>
-  </div>
-</section>
-
 <section id="contato" class="contact">
   <div class="wrap">
-    <h2 class="sec">Contato</h2>
-    <p>Estou aberto a conversar sobre vagas de análise de dados e Business Intelligence. Posso mostrar o projeto do Brasileirão em detalhe ou explicar como estruturei os dashboards dos clientes.</p>
-    <div class="links">
-      <a class="btn primary" href="mailto:danyelgcosta@hotmail.com">Enviar e-mail</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/daniel-garcia-costa-471580202/">LinkedIn</a>
-      <a class="btn ghost" href="https://github.com/Daniel-Garcia-Costa">GitHub</a>
-      <a class="btn ghost" href="Curriculo_Daniel_Garcia_Costa.pdf" download title="Currículo em PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>Baixar currículo</a>
+    <div class="cbox">
+      <div>
+        <h2>Vamos conversar?</h2>
+        <p>Estou aberto a conversar sobre vagas de análise de dados e Business Intelligence. Posso mostrar o projeto do Brasileirão em detalhe ou explicar como estruturei os dashboards dos clientes.</p>
+      </div>
+      <ul class="clinks"><li><a href="https://wa.me/5521999283169?text=Ol%C3%A1%2C%20Daniel%21%20Vi%20o%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span><span class="txt"><b>WhatsApp</b> <span class="sub">Enviar mensagem</span></span><span class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li><li><a href="mailto:danyelgcosta@hotmail.com"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="txt"><b>E-mail</b> <span class="sub">Escrever um e-mail</span></span><span class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li><li><a href="https://www.linkedin.com/in/daniel-garcia-costa-471580202/" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4v11H4zM6 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM10 9h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 3.6 0 4.4 2.3 4.4 5.4V20h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2.2 1.4-2.2 2.8V20h-4z"/></svg></span><span class="txt"><b>LinkedIn</b> <span class="sub">Ver perfil</span></span><span class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li><li><a href="https://github.com/Daniel-Garcia-Costa" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></span><span class="txt"><b>GitHub</b> <span class="sub">Ver repositórios</span></span><span class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li><li><a href="Curriculo_Daniel_Garcia_Costa.pdf" download><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg></span><span class="txt"><b>Currículo</b> <span class="sub">Baixar em PDF</span></span><span class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li></ul>
     </div>
   </div>
 </section>
@@ -582,15 +746,18 @@ button.link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px
 </main>
 
 <footer>
-  <div class="wrap">Daniel Garcia Costa, Rio de Janeiro. Dados do projeto: football-data.org e Wikimedia Commons.</div>
+  <div class="wrap foot">
+    <div><p class="copy">&copy; <span id="ano">2026</span> Daniel Garcia Costa &middot; Rio de Janeiro</p><p class="credit">Dados do projeto: football-data.org e Wikimedia Commons.</p></div>
+    <div class="soc"><a href="https://wa.me/5521999283169?text=Ol%C3%A1%2C%20Daniel%21%20Vi%20o%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a><a href="https://www.linkedin.com/in/daniel-garcia-costa-471580202/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4v11H4zM6 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM10 9h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 3.6 0 4.4 2.3 4.4 5.4V20h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2.2 1.4-2.2 2.8V20h-4z"/></svg></a><a href="https://github.com/Daniel-Garcia-Costa" aria-label="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a href="mailto:danyelgcosta@hotmail.com" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></div>
+  </div>
 </footer>
 
-<dialog class="pm" id="m-alpargatas" aria-labelledby="m-alpargatas-t">
+<dialog class="pm" id="m-novonor" aria-labelledby="m-novonor-t">
   <div class="pm-in">
-    <div class="pm-head"><div><span class="tag">Bens de consumo · Alpargatas</span><h3 id="m-alpargatas-t">Dashboards por torre de processo</h3></div><button type="button" class="pm-x" data-close aria-label="Fechar">&times;</button></div>
-    <h4>Contexto</h4><p>Dashboards em Power BI para as torres de processo PTP (Procure to Pay), OTC (Order to Cash), RTR (Record to Report) e HTR (Hire to Retire).</p>
-    <h4>O que eu fiz</h4><ul><li>Criação, melhoria e manutenção de dashboards.</li><li>Medidas DAX e ajustes de modelagem.</li><li>Apresentações executivas das melhorias entregues.</li><li>Gestão das atualizações no portal de visualização.</li></ul>
-    <h4>Ferramentas</h4><ul class="stack"><li>Power BI</li><li>DAX</li><li>Modelagem de dados</li></ul>
+    <div class="pm-head"><div><span class="tag">Construção · Novonor</span><h3 id="m-novonor-t">Projeto greenfield, do zero</h3></div><button type="button" class="pm-x" data-close aria-label="Fechar">&times;</button></div>
+    <h4>Contexto</h4><p>Projeto greenfield: os dashboards foram construídos desde o início, a partir das regras de negócio definidas com as áreas usuárias.</p>
+    <h4>O que eu fiz</h4><ul><li>Definição de regras de negócio e mockups com as áreas usuárias.</li><li>Desenvolvimento dos dashboards desde o início do projeto.</li><li>SQL no Google BigQuery para criar e manter views.</li><li>Validação de dados e organização das camadas analíticas.</li></ul>
+    <h4>Ferramentas</h4><ul class="stack"><li>Power BI</li><li>SQL</li><li>Google BigQuery</li><li>Mockups</li></ul>
     <p class="pm-note">Os dashboards são privados. Veja um layout de exemplo, com valores fictícios, em <a href="#exemplos" data-close>Exemplos de dashboards</a>.</p>
   </div>
 </dialog>
@@ -605,16 +772,6 @@ button.link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px
   </div>
 </dialog>
 
-<dialog class="pm" id="m-novonor" aria-labelledby="m-novonor-t">
-  <div class="pm-in">
-    <div class="pm-head"><div><span class="tag">Construção · Novonor</span><h3 id="m-novonor-t">Projeto greenfield, do zero</h3></div><button type="button" class="pm-x" data-close aria-label="Fechar">&times;</button></div>
-    <h4>Contexto</h4><p>Projeto greenfield: os dashboards foram construídos desde o início, a partir das regras de negócio definidas com as áreas usuárias.</p>
-    <h4>O que eu fiz</h4><ul><li>Definição de regras de negócio e mockups com as áreas usuárias.</li><li>Desenvolvimento dos dashboards desde o início do projeto.</li><li>SQL no Google BigQuery para criar e manter views.</li><li>Validação de dados e organização das camadas analíticas.</li></ul>
-    <h4>Ferramentas</h4><ul class="stack"><li>Power BI</li><li>SQL</li><li>Google BigQuery</li><li>Mockups</li></ul>
-    <p class="pm-note">Os dashboards são privados. Veja um layout de exemplo, com valores fictícios, em <a href="#exemplos" data-close>Exemplos de dashboards</a>.</p>
-  </div>
-</dialog>
-
 <dialog class="pm" id="m-kof" aria-labelledby="m-kof-t">
   <div class="pm-in">
     <div class="pm-head"><div><span class="tag">Bebidas · KOF Coca-Cola</span><h3 id="m-kof-t">Source to Contract e Procure to Pay</h3></div><button type="button" class="pm-x" data-close aria-label="Fechar">&times;</button></div>
@@ -625,24 +782,762 @@ button.link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px
   </div>
 </dialog>
 
+<dialog class="pm" id="m-alpargatas" aria-labelledby="m-alpargatas-t">
+  <div class="pm-in">
+    <div class="pm-head"><div><span class="tag">Bens de consumo · Alpargatas</span><h3 id="m-alpargatas-t">Dashboards por torre de processo</h3></div><button type="button" class="pm-x" data-close aria-label="Fechar">&times;</button></div>
+    <h4>Contexto</h4><p>Dashboards em Power BI para as torres de processo PTP (Procure to Pay), OTC (Order to Cash), RTR (Record to Report) e HTR (Hire to Retire).</p>
+    <h4>O que eu fiz</h4><ul><li>Criação, melhoria e manutenção de dashboards.</li><li>Medidas DAX e ajustes de modelagem.</li><li>Apresentações executivas das melhorias entregues.</li><li>Gestão das atualizações no portal de visualização.</li></ul>
+    <h4>Ferramentas</h4><ul class="stack"><li>Power BI</li><li>DAX</li><li>Modelagem de dados</li></ul>
+    <p class="pm-note">Os dashboards são privados. Veja um layout de exemplo, com valores fictícios, em <a href="#exemplos" data-close>Exemplos de dashboards</a>.</p>
+  </div>
+</dialog>
+</div>
+
+<template id="tpl-en">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Daniel Garcia Costa</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#project">Projects</a></li>
+        <li><a href="#tools">Skills</a></li>
+        <li><a href="#ai">AI</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="lang-sel"><label class="sr-only" for="lang">Language</label><select id="lang" aria-label="Language"><option value="pt">PT</option><option value="en" selected>EN</option><option value="es">ES</option></select></li>
+      
+        <li class="theme"><button type="button" id="theme" data-to-light="Switch to light theme" data-to-dark="Switch to dark theme" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>A BI analyst who distrusts numbers that look too right</h1>
+      <p class="lead">I am a data and BI analyst who takes a project from requirements to a dashboard in use: I gather requirements and business rules, design mockups, model and validate the data, and support the dashboard after delivery. I work across processes such as PTP, OTC, RTR, STC and HTR, and use AI to write and review DAX and SQL.</p>
+      <ul class="stack tools-hero" aria-label="Tools I use"><li>Power BI</li><li>DAX</li><li>Power Query M</li><li>SQL</li><li>Google BigQuery</li><li>Python</li><li>REST APIs</li><li>Data modeling</li></ul>
+      <div class="actions">
+        <a class="btn primary" href="#contact">Get in touch</a>
+        <a class="btn ghost" href="Curriculo_Daniel_Garcia_Costa.pdf" download title="Résumé as a PDF (in Portuguese)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>Download résumé</a>
+      </div>
+      <ul class="stats" aria-label="Career numbers"><li><strong>3+</strong><span>years as a data analyst</span></li><li><strong>9</strong><span>countries with projects in use</span></li><li><strong>5</strong><span>projects I have worked on</span></li></ul>
+      <p class="countries"><b>Projects in use in:</b> Argentina · Brazil · Colombia · Costa Rica · Guatemala · Mexico · Nicaragua · Panama · Uruguay</p>
+    </div>
+
+    <div class="avatar" role="img" aria-label="Photo of Daniel Garcia Costa">
+      <span class="ring ring-a"></span><span class="ring ring-b"></span>
+      <span class="orbit o1"><i></i></span><span class="orbit o2"><i></i></span><span class="orbit o3"><i></i></span>
+      <div class="photo"><span class="mono" aria-hidden="true">DG</span><img src="img/foto.webp" alt="" width="800" height="800" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="txt">
+      <p class="eyebrow">About me</p>
+      <h2>I understand the business before I design the dashboard</h2>
+      <p class="lead-p">I am a data and BI analyst with a bachelor's degree in Production Engineering, an MBA in Supply Chain and Logistics and a postgraduate degree in Data Analytics. That background helps me speak the language of the business in processes such as purchasing and payments, sales and collections, accounting, HR and contracts.</p>
+      <p>On projects, I take part from requirements gathering and mockups with the business users through to delivery and support. I build Power BI dashboards with DAX, organize the analytical layers with SQL in Google BigQuery, and validate the data and the rules before a dashboard goes live.</p><p>In my personal Brasileirão project I built the whole path: data extraction through an API in Power Query M, dimensional modeling, 60 DAX measures and an app you can install on your phone.</p>
+    </div>
+    <div class="side">
+      <div class="icard"><header><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/></svg></span><h3>Education</h3></header><div class="deg"><b>Postgraduate Degree in Data Analytics</b><span>Descomplica Faculdade Digital</span><small>Nov 2024 to Nov 2025</small></div><div class="deg"><b>MBA in Supply Chain Management and Logistics</b><span>Descomplica Faculdade Digital</span><small>Nov 2023 to Nov 2024</small></div><div class="deg"><b>Bachelor's Degree in Production Engineering</b><span>Centro Universitário UniCarioca</span><small>Jul 2017 to Dec 2022</small></div></div>
+      <div class="icard"><header><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg></span><h3>Languages</h3></header><div class="lang-row"><b>Portuguese</b><span class="dots" role="img" aria-label="Level 5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>Native</span></div><div class="lang-row"><b>English</b><span class="dots" role="img" aria-label="Level 3 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span>Intermediate</span></div><div class="lang-row"><b>Spanish</b><span class="dots" role="img" aria-label="Level 4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span>Advanced</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2 class="sec">Experience</h2>
+    <p class="intro">Client dashboards are private, so there are no screenshots here. I am happy to walk through each project in a conversation, and there are <a href="#examples">illustrative examples with fictitious data</a> further down.</p>
+
+    <div class="xps">
+      <article class="xp">
+        <div class="xp-top"><span class="xp-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Jun 2024 — Present</span><span class="xp-dur" data-from="2024-06" data-to="">2 yrs 7 mos</span></div>
+        <h3>Business Intelligence Analyst (Mid-Level)</h3>
+        <p class="xp-co"><b>Accenture</b> · Rio de Janeiro</p>
+        <p class="xp-sum">I take part in end-to-end BI projects for large clients: from requirements gathering and mockups through to delivery, executive presentations and ongoing support of the dashboards. The projects have been used in 9 countries.</p>
+        <h4 class="xp-h">Responsibilities</h4><ul><li>Requirements gathering and business rule definition with the business users.</li><li>Mockups and functional validation with the business users.</li><li>Building Power BI dashboards, with DAX measures and modeling adjustments.</li><li>SQL in Google BigQuery: creating and maintaining views, validating data and organizing the analytical layers.</li><li>Executive presentations of the improvements delivered.</li><li>Managing updates on the visualization portal and supporting the dashboards.</li></ul>
+        <h4 class="xp-h">How I run a project</h4><ol class="steps"><li>Requirements</li><li>Business rules and mockups</li><li>Analytical layers (SQL)</li><li>Model and measures (Power BI + DAX)</li><li>Data and functional validation</li><li>Executive presentation</li><li>Support</li></ol>
+        <h4 class="xp-h">Projects I worked on</h4><div class="xp-projs"><div class="xp-proj"><div class="xp-proj-h"><b>Novonor</b><span class="sector">Construction</span></div><p>Greenfield project, from scratch</p><ul><li>Definition of business rules and mockups with the business users.</li><li>Development of the dashboards from the start of the project.</li><li>SQL in Google BigQuery to create and maintain views.</li><li>Data validation and organization of the analytical layers.</li></ul><button type="button" class="link" data-open="m-novonor">View details</button></div><div class="xp-proj"><div class="xp-proj-h"><b>TIM</b><span class="sector">Telecommunications</span></div><p>Fraud prevention</p><ul><li>Development of the dashboard for blocks, adjustments and plan activations.</li><li>Visuals and analytical improvements to support the fraud prevention team.</li></ul><button type="button" class="link" data-open="m-tim">View details</button></div><div class="xp-proj"><div class="xp-proj-h"><b>KOF Coca-Cola</b><span class="sector">Beverages</span></div><p>Source to Contract and Procure to Pay</p><ul><li>Functional analysis and definition.</li><li>Mockups and dashboards for Source to Contract and Procure to Pay.</li><li>Functional validations with the Colombia and Mexico teams.</li></ul><button type="button" class="link" data-open="m-kof">View details</button></div><div class="xp-proj"><div class="xp-proj-h"><b>Alpargatas</b><span class="sector">Consumer goods</span></div><p>Dashboards by process tower</p><ul><li>Creation, improvement and maintenance of dashboards.</li><li>DAX measures and modeling adjustments.</li><li>Executive presentations of the improvements delivered.</li><li>Management of updates on the visualization portal.</li></ul><button type="button" class="link" data-open="m-alpargatas">View details</button></div></div>
+        <h4 class="xp-h">Tools</h4>
+        <ul class="stack"><li>Power BI</li><li>DAX</li><li>SQL</li><li>Google BigQuery</li><li>Data modeling</li><li>Mockups</li><li>Functional analysis</li></ul>
+        <p class="xp-countries"><b>In use in 9 countries:</b> Argentina · Brazil · Colombia · Costa Rica · Guatemala · Mexico · Nicaragua · Panama · Uruguay</p>
+      </article>
+      <article class="xp">
+        <div class="xp-top"><span class="xp-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Mar 2021 — May 2024</span><span class="xp-dur" data-from="2021-03" data-to="2024-05">3 yrs 3 mos</span></div>
+        <h3>Administrative Assistant</h3><p class="xp-promo">Promoted from Administrative Clerk (Mar 2021 to Jun 2022)</p>
+        <p class="xp-co"><b>BAP Administração de Bens</b></p>
+        <ul><li>Spreadsheets, dashboards and monthly KPIs to monitor performance and propose process improvements.</li><li>Internal audits focused on controls and risks, with results presented to management.</li><li>Management of administrative payments, reconciliations, monthly balance sheets and invoice entry in the accounting system.</li><li>Supplier and contract registration, contract renegotiation, and support for budget targets and client proposals.</li></ul>
+        <ul class="stack"><li>Spreadsheets</li><li>KPIs</li><li>Dashboards</li><li>Internal audit</li><li>Reconciliations</li></ul>
+      </article>
+      <article class="xp">
+        <div class="xp-top"><span class="xp-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Oct 2019 — Feb 2021</span><span class="xp-dur" data-from="2019-10" data-to="2021-02">1 yr 5 mos</span></div>
+        <h3>Logistics Assistant</h3>
+        <p class="xp-co"><b>American Airlines</b></p>
+        <ul><li>Inventory counts to reconcile physical stock with the system.</li><li>Coordination of receiving and returning materials, and logistics reports.</li></ul>
+        <ul class="stack"><li>Inventory control</li><li>Stock reconciliation</li><li>Logistics reporting</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="project">
+  <div class="wrap">
+    <h2 class="sec">Projects</h2>
+    <div class="appbox proj-first" id="clientes">
+      <h3 class="sub">Client projects</h3>
+      <p class="intro">The dashboards are private, so I do not show screenshots of them. Each card opens the details: context, what I did and the tools.</p>
+      <ul class="pcards">
+          <li class="pcard"><span class="sector">Construction</span><h4>Novonor: Greenfield project, from scratch</h4><p>Business rules, mockups and dashboards from the start, with SQL in Google BigQuery.</p><ul class="stack"><li>Power BI</li><li>SQL</li><li>Google BigQuery</li><li>Mockups</li></ul><button type="button" class="more" data-open="m-novonor" aria-haspopup="dialog">View details</button></li>
+          <li class="pcard"><span class="sector">Telecommunications</span><h4>TIM: Fraud prevention</h4><p>Strategic dashboard for blocks, adjustments and plan activations, built for the fraud prevention team.</p><ul class="stack"><li>Power BI</li><li>Strategic dashboards</li></ul><button type="button" class="more" data-open="m-tim" aria-haspopup="dialog">View details</button></li>
+          <li class="pcard"><span class="sector">Beverages</span><h4>KOF Coca-Cola: Source to Contract and Procure to Pay</h4><p>From functional analysis to mockups and dashboards, with validations alongside teams in two countries.</p><ul class="stack"><li>Power BI</li><li>Functional analysis</li><li>Mockups</li></ul><button type="button" class="more" data-open="m-kof" aria-haspopup="dialog">View details</button></li>
+          <li class="pcard"><span class="sector">Consumer goods</span><h4>Alpargatas: Dashboards by process tower</h4><p>Creation, improvement and maintenance of Power BI dashboards for the PTP, OTC, RTR and HTR towers.</p><ul class="stack"><li>Power BI</li><li>DAX</li><li>Data modeling</li></ul><button type="button" class="more" data-open="m-alpargatas" aria-haspopup="dialog">View details</button></li>
+          </ul>
+    </div>
+    <div class="appbox" id="pessoais">
+      <h3 class="sub">Personal projects</h3>
+      <p class="proj-name"><b>Brasileirão Série A</b> · Power BI dashboard and interactive app (the project page is in Portuguese)</p>
+<div class="project">
+      <div>
+        <h3>A model that updates with the season</h3>
+        <p>A Power BI dashboard covering three seasons (2024 to 2026). Data comes from the football-data.org API through Power Query M, and the model refreshes without manual work.</p>
+        <p>The core decision was to store two rows per match, one from each team's perspective. That turns summing points into a simple aggregation and makes home-advantage analysis almost free, without spreading <code>USERELATIONSHIP</code> across the measures.</p>
+        <ul class="facts">
+          <li><strong>1,140</strong><span>matches</span></li>
+          <li><strong>27</strong><span>clubs</span></li>
+          <li><strong>60</strong><span>DAX measures</span></li>
+          <li><strong>5</strong><span>pages</span></li>
+        </ul>
+        <ul class="stack" aria-label="Technologies">
+          <li>Power BI</li><li>DAX</li><li>Power Query M</li><li>Python</li><li>Pillow</li><li>REST APIs</li><li>Dimensional modeling</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="https://daniel-garcia-costa.github.io/brasileirao/">Open the project</a>
+          <a class="btn ghost" href="https://github.com/Daniel-Garcia-Costa/brasileirao">View the code on GitHub</a>
+        </div>
+      </div>
+
+      <div>
+        <figure class="chart" style="margin:0 0 28px" aria-labelledby="chart-title">
+      <h2 id="chart-title">Playing at home is worth almost 24 percentage points</h2>
+      <p class="sub">Points won as a share of points available, all clubs, Brazilian league 2026</p>
+      <div class="bars" role="img" aria-label="Points rate at home: 57.5 percent. Away: 33.8 percent.">
+        <div class="bar home"><span class="val">57.5%</span><div class="col"></div></div>
+        <div class="bar away"><span class="val">33.8%</span><div class="col"></div></div>
+      </div>
+      <div class="labels"><span>At home</span><span>Away</span></div>
+    </figure>
+        <h3>What the data showed</h3>
+        <ul class="findings">
+          <li><b>Home teams win 49% of matches.</b> Away teams win 25%. Home advantage is still the strongest variable in the league.</li>
+          <li><b>Vitória took 35 of its 44 points at home and only 9 away.</b> It is the biggest home dependence of the season.</li>
+          <li><b>Flamengo leads both as a home and as an away team.</b> Few leaders build their season on both sides.</li>
+          <li><b>Botafogo was 5th in rounds 21 and 22 and finished 17th.</b> The final table shows the outcome; the round-by-round trajectory shows where the season went wrong.</li>
+        </ul>
+        <h3 style="margin-top:26px">What the project does not do</h3>
+        <p>There are no expected goals (xG) in free sources for the Brazilian league, top scorer data is partial, and cards sit behind the API's paid plan. I documented these limits on the project page.</p>
+      </div>
+    </div>
+
+    <div class="project appbox" id="app">
+      <div>
+        <h3>Interactive app: the dashboard in the browser and on your phone</h3>
+        <p>For people without Power BI, I rebuilt the five screens as a web app. You can switch seasons, pick a club and follow its season round by round, all in the browser. (The app interface is in Portuguese.)</p>
+        <ul class="stack" aria-label="App technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li><li>PWA</li><li>Python</li></ul>
+        <div class="actions">
+          <a class="btn primary" href="https://daniel-garcia-costa.github.io/brasileirao/app.html">Open the app</a>
+          <a class="btn ghost" href="https://github.com/Daniel-Garcia-Costa/brasileirao">View the code on GitHub</a>
+        </div>
+      </div>
+      <div>
+        <h3>What it does</h3>
+        <ul class="findings"><li><b>Filters by season and by club.</b> Three seasons and 27 clubs, with standings, recent matches, goal difference and the round-by-round results map.</li><li><b>Installs on your phone.</b> It runs full screen and opens even without internet after the first visit.</li></ul>
+        <h3 style="margin-top:26px">How it was built</h3>
+        <ol class="findings"><li><b>Data.</b> I exported the match (two rows per game), club and top scorer tables from my Power BI model and embedded them in the app.</li><li><b>Calculation.</b> Standings and indicators are calculated in the browser, using the same CBF tiebreak criteria I wrote in DAX.</li><li><b>Visuals.</b> A single HTML, CSS and JavaScript file, with charts drawn in SVG and no charting libraries. Published on GitHub Pages.</li><li><b>Mobile.</b> A layout of its own, with the menu at the bottom, installable as an app (PWA) and usable offline after the first visit.</li><li><b>AI support.</b> I built the app with the help of Claude, which wrote the code from what I asked for. I defined what each screen should answer and reviewed the result.</li><li><b>Verification.</b> I compared the app numbers against Power BI: standings, goals, top scorers and home advantage.</li></ol>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section id="examples">
+  <div class="wrap">
+    <h2 class="sec">Dashboard examples</h2>
+    <p class="intro">Four sample layouts, inspired by the kind of dashboards I build on projects. Click an image to enlarge it.</p>
+    <div class="notice" role="note"><p><strong>Please note: these are examples only.</strong> These dashboards illustrate how I structure and build dashboards. All values, names, dates and categories are fictitious and do not represent data from any client or company.</p></div>
+    <ul class="gallery">
+        <li class="shot">
+          <button type="button" data-full="img/exemplo-1-full.webp" data-title="Purchasing volume (Source to Contract)" aria-label="Enlarge: Purchasing volume (Source to Contract)">
+            <img src="img/exemplo-1-thumb.webp" alt="Red-toned dashboard with side filters, KPI cards and five charts. Fictitious values." loading="lazy" width="900" height="600">
+          </button>
+          <div class="cap">
+            <h3>Purchasing volume (Source to Contract)</h3>
+            <p>Request indicators, weekly trend, and volume by region and by subprocess.</p>
+            <span class="tag">Fictitious values</span>
+          </div>
+        </li>
+        <li class="shot">
+          <button type="button" data-full="img/exemplo-2-full.webp" data-title="Executive ticket dashboard" aria-label="Enlarge: Executive ticket dashboard">
+            <img src="img/exemplo-2-thumb.webp" alt="Blue and orange dashboard with seven indicators and seven charts. Fictitious values." loading="lazy" width="900" height="600">
+          </button>
+          <div class="cap">
+            <h3>Executive ticket dashboard</h3>
+            <p>Status and deadlines (SLA), daily flow, volume by unit and by data source.</p>
+            <span class="tag">Fictitious values</span>
+          </div>
+        </li>
+        <li class="shot">
+          <button type="button" data-full="img/exemplo-3-full.webp" data-title="Queue management and SLA" aria-label="Enlarge: Queue management and SLA">
+            <img src="img/exemplo-3-thumb.webp" alt="Black and grey dashboard with charts, a history table and side filters. Fictitious values." loading="lazy" width="900" height="600">
+          </button>
+          <div class="cap">
+            <h3>Queue management and SLA</h3>
+            <p>Ticket trend, service aging, invoice type, and performance by branch and team.</p>
+            <span class="tag">Fictitious values</span>
+          </div>
+        </li>
+        <li class="shot">
+          <button type="button" data-full="img/exemplo-4-full.webp" data-title="Detection and blocking" aria-label="Enlarge: Detection and blocking">
+            <img src="img/exemplo-4-thumb.webp" alt="Navy dashboard with side tabs, cards and column charts. Fictitious values." loading="lazy" width="900" height="600">
+          </button>
+          <div class="cap">
+            <h3>Detection and blocking</h3>
+            <p>Period indicators, segment comparison, and a historical view with a moving average.</p>
+            <span class="tag">Fictitious values</span>
+          </div>
+        </li>
+    </ul>
+  </div>
+</section>
+
+<dialog class="zoom" id="zoom" aria-label="Dashboard examples">
+  <img id="zoom-img" alt="">
+  <div class="zbar"><span id="zoom-cap"></span><button type="button" id="zoom-close">Close</button></div>
+</dialog>
+
+<section id="tools">
+  <div class="wrap">
+    <p class="eyebrow">Skills</p>
+    <h2 class="sec">Tools, methods and where I applied them</h2>
+    <p class="intro">Pick a skill to see what I do with it, the tools I use and the projects where it showed up.</p>
+    <div class="sk">
+      <div class="sk-grid" role="group" aria-label="Skills"><button type="button" class="sk-btn" data-sk="bi" aria-pressed="false"><span class="sk-ico" aria-hidden="true">BI</span><span>Power BI and DAX</span></button><button type="button" class="sk-btn" data-sk="sql" aria-pressed="false"><span class="sk-ico" aria-hidden="true">SQL</span><span>SQL and BigQuery</span></button><button type="button" class="sk-btn" data-sk="pq" aria-pressed="false"><span class="sk-ico" aria-hidden="true">M</span><span>Power Query M</span></button><button type="button" class="sk-btn" data-sk="py" aria-pressed="false"><span class="sk-ico" aria-hidden="true">PY</span><span>Python and APIs</span></button><button type="button" class="sk-btn" data-sk="md" aria-pressed="false"><span class="sk-ico" aria-hidden="true">MD</span><span>Data modeling</span></button><button type="button" class="sk-btn" data-sk="rq" aria-pressed="false"><span class="sk-ico" aria-hidden="true">RQ</span><span>Requirements and mockups</span></button><button type="button" class="sk-btn" data-sk="pr" aria-pressed="false"><span class="sk-ico" aria-hidden="true">PR</span><span>Business processes</span></button><button type="button" class="sk-btn" data-sk="kp" aria-pressed="false"><span class="sk-ico" aria-hidden="true">KP</span><span>KPIs and data quality</span></button><button type="button" class="sk-btn" data-sk="doc" aria-pressed="false"><span class="sk-ico" aria-hidden="true">DOC</span><span>Documentation and improvement</span></button><button type="button" class="sk-btn" data-sk="ia" aria-pressed="false"><span class="sk-ico" aria-hidden="true">IA</span><span>AI applied to data</span></button><button type="button" class="sk-btn" data-sk="ct" aria-pressed="false"><span class="sk-ico" aria-hidden="true">CT</span><span>Controls and reconciliations</span></button><button type="button" class="sk-btn" data-sk="wb" aria-pressed="false"><span class="sk-ico" aria-hidden="true">WB</span><span>Web and Git</span></button></div>
+      <div class="sk-panels" aria-live="polite">
+        <div class="sk-panel" id="skp-bi"><h3>Power BI and DAX</h3><p>Strategic and operational dashboards, executive reports and visualization portal management. DAX measures written and debugged, with modeling adjustments.</p><h4>Tools and techniques</h4><ul class="stack"><li>Power BI</li><li>DAX</li><li>Strategic dashboards</li><li>Executive reports</li><li>Visualization portal</li></ul><h4>In projects</h4><ul class="sk-proj"><li><button type="button" class="sk-chip" data-open="m-novonor">Novonor</button></li><li><button type="button" class="sk-chip" data-open="m-tim">TIM</button></li><li><button type="button" class="sk-chip" data-open="m-kof">KOF Coca-Cola</button></li><li><button type="button" class="sk-chip" data-open="m-alpargatas">Alpargatas</button></li><li><a class="sk-chip" href="#pessoais">Brasileirão Série A</a></li></ul></div>
+        <div class="sk-panel" id="skp-sql"><h3>SQL and BigQuery</h3><p>Creating and maintaining views in Google BigQuery, validating data and organizing the analytical layers.</p><h4>Tools and techniques</h4><ul class="stack"><li>SQL</li><li>Google BigQuery</li><li>Views</li><li>Analytical layers</li></ul><h4>In projects</h4><ul class="sk-proj"><li><button type="button" class="sk-chip" data-open="m-novonor">Novonor</button></li></ul></div>
+        <div class="sk-panel" id="skp-pq"><h3>Power Query M</h3><p>Data extraction and transformation, including API consumption with scheduled refresh.</p><h4>Tools and techniques</h4><ul class="stack"><li>Power Query M</li><li>Web.Contents</li><li>Scheduled refresh</li></ul><h4>In projects</h4><ul class="sk-proj"><li><a class="sk-chip" href="#pessoais">Brasileirão Série A</a></li></ul></div>
+        <div class="sk-panel" id="skp-py"><h3>Python and APIs</h3><p>Automation, consuming REST APIs and generating visual assets in code.</p><h4>Tools and techniques</h4><ul class="stack"><li>Python</li><li>Pillow</li><li>REST APIs</li></ul><h4>In projects</h4><ul class="sk-proj"><li><a class="sk-chip" href="#pessoais">Brasileirão Série A</a></li><li><a class="sk-chip" href="#app">Brasileirão app</a></li></ul></div>
+        <div class="sk-panel" id="skp-md"><h3>Data modeling</h3><p>Dimensional and analytical modeling: fact and dimension tables designed to keep the measures simple.</p><h4>Tools and techniques</h4><ul class="stack"><li>Dimensional modeling</li><li>Fact table</li><li>Analytical modeling</li></ul><h4>In projects</h4><ul class="sk-proj"><li><button type="button" class="sk-chip" data-open="m-alpargatas">Alpargatas</button></li><li><a class="sk-chip" href="#pessoais">Brasileirão Série A</a></li></ul></div>
+        <div class="sk-panel" id="skp-rq"><h3>Requirements and mockups</h3><p>Requirements gathering, business rule definition, mockups and functional validation with business users.</p><h4>Tools and techniques</h4><ul class="stack"><li>Requirements</li><li>Business rules</li><li>Mockups</li><li>Functional validation</li><li>Functional analysis</li></ul><h4>In projects</h4><ul class="sk-proj"><li><button type="button" class="sk-chip" data-open="m-novonor">Novonor</button></li><li><button type="button" class="sk-chip" data-open="m-kof">KOF Coca-Cola</button></li></ul></div>
+        <div class="sk-panel" id="skp-pr"><h3>Business processes</h3><p>Business insight into the PTP (Procure to Pay), OTC (Order to Cash), RTR (Record to Report), HTR (Hire to Retire) and STC (Source to Contract) processes, built through Production Engineering and the MBA in Supply Chain and Logistics.</p><h4>Tools and techniques</h4><ul class="stack"><li>PTP</li><li>OTC</li><li>RTR</li><li>HTR</li><li>STC</li></ul><h4>In projects</h4><ul class="sk-proj"><li><button type="button" class="sk-chip" data-open="m-kof">KOF Coca-Cola</button></li><li><button type="button" class="sk-chip" data-open="m-alpargatas">Alpargatas</button></li></ul></div>
+        <div class="sk-panel" id="skp-kp"><h3>KPIs and data quality</h3><p>Defining indicators, monitoring performance and validating the data before a dashboard goes live.</p><h4>Tools and techniques</h4><ul class="stack"><li>KPIs</li><li>Data validation</li><li>Performance monitoring</li></ul><h4>In projects</h4><ul class="sk-proj"><li><button type="button" class="sk-chip" data-open="m-novonor">Novonor</button></li><li><a class="sk-chip" href="#experience">BAP Administração de Bens</a></li><li><a class="sk-chip" href="#app">Brasileirão app</a></li></ul></div>
+        <div class="sk-panel" id="skp-doc"><h3>Documentation and improvement</h3><p>Documenting business rules and the limits of the data, process improvement, and the MAPA problem analysis and solving methodology, plus a Lean Six Sigma White Belt.</p><h4>Tools and techniques</h4><ul class="stack"><li>Documentation</li><li>Process improvement</li><li>MAPA</li><li>Lean Six Sigma (White Belt)</li></ul><h4>In projects</h4><ul class="sk-proj"><li><a class="sk-chip" href="#pessoais">Brasileirão Série A</a></li><li><a class="sk-chip" href="#experience">BAP Administração de Bens</a></li></ul></div>
+        <div class="sk-panel" id="skp-ia"><h3>AI applied to data</h3><p>Using Claude and ChatGPT to write and debug DAX measures, build and review SQL queries and document business rules. Creating Claude Skills to structure specialized workflows. I always review the output myself.</p><h4>Tools and techniques</h4><ul class="stack"><li>Claude</li><li>ChatGPT</li><li>Claude Skills</li><li>DAX</li><li>SQL</li></ul><h4>In projects</h4><ul class="sk-proj"><li><a class="sk-chip" href="#app">Brasileirão app</a></li></ul></div>
+        <div class="sk-panel" id="skp-ct"><h3>Controls and reconciliations</h3><p>Spreadsheets, reconciliations, monthly balance sheets, internal audits of controls and risks, and inventory counts reconciled with the system.</p><h4>Tools and techniques</h4><ul class="stack"><li>Spreadsheets</li><li>Reconciliations</li><li>Balance sheets</li><li>Internal audit</li><li>Inventory control</li></ul><h4>In projects</h4><ul class="sk-proj"><li><a class="sk-chip" href="#experience">BAP Administração de Bens</a></li><li><a class="sk-chip" href="#experience">American Airlines</a></li></ul></div>
+        <div class="sk-panel" id="skp-wb"><h3>Web and Git</h3><p>HTML, CSS and JavaScript to publish projects on the web, and Git and GitHub to version them and host on GitHub Pages.</p><h4>Tools and techniques</h4><ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li><li>PWA</li><li>Git</li><li>GitHub Pages</li></ul><h4>In projects</h4><ul class="sk-proj"><li><a class="sk-chip" href="#app">Brasileirão app</a></li><li><span class="sk-chip static">This portfolio</span></li></ul></div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="wrap">
+    <h2 class="sec">How I use AI at work</h2>
+    <p class="intro">Claude and ChatGPT are part of my workflow, and I always review the output myself.</p>
+    <div class="ai">
+      <div>
+        <h3>DAX</h3>
+        <p>Writing and debugging measures.</p>
+      </div>
+      <div>
+        <h3>SQL in BigQuery</h3>
+        <p>Building and reviewing queries.</p>
+      </div>
+      <div>
+        <h3>Documentation</h3>
+        <p>Recording business rules, and creating Claude Skills to structure specialized workflows.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="cbox">
+      <div>
+        <h2>Let's talk</h2>
+        <p>I am open to conversations about data analysis and Business Intelligence roles. I can walk you through the Brasileirão project in detail or explain how I structured the client dashboards.</p>
+      </div>
+      <ul class="clinks"><li><a href="https://wa.me/5521999283169?text=Hi%20Daniel%21%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span><span class="txt"><b>WhatsApp</b> <span class="sub">Send a message</span></span><span class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li><li><a href="mailto:danyelgcosta@hotmail.com"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="txt"><b>Email</b> <span class="sub">Send an email</span></span><span class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li><li><a href="https://www.linkedin.com/in/daniel-garcia-costa-471580202/" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4v11H4zM6 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM10 9h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 3.6 0 4.4 2.3 4.4 5.4V20h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2.2 1.4-2.2 2.8V20h-4z"/></svg></span><span class="txt"><b>LinkedIn</b> <span class="sub">View profile</span></span><span class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li><li><a href="https://github.com/Daniel-Garcia-Costa" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></span><span class="txt"><b>GitHub</b> <span class="sub">View repositories</span></span><span class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li><li><a href="Curriculo_Daniel_Garcia_Costa.pdf" download><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg></span><span class="txt"><b>Résumé</b> <span class="sub">Download as PDF</span></span><span class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><p class="copy">&copy; <span id="ano">2026</span> Daniel Garcia Costa &middot; Rio de Janeiro</p><p class="credit">Project data: football-data.org and Wikimedia Commons.</p></div>
+    <div class="soc"><a href="https://wa.me/5521999283169?text=Hi%20Daniel%21%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk." aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a><a href="https://www.linkedin.com/in/daniel-garcia-costa-471580202/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4v11H4zM6 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM10 9h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 3.6 0 4.4 2.3 4.4 5.4V20h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2.2 1.4-2.2 2.8V20h-4z"/></svg></a><a href="https://github.com/Daniel-Garcia-Costa" aria-label="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a href="mailto:danyelgcosta@hotmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></div>
+  </div>
+</footer>
+
+<dialog class="pm" id="m-novonor" aria-labelledby="m-novonor-t">
+  <div class="pm-in">
+    <div class="pm-head"><div><span class="tag">Construction · Novonor</span><h3 id="m-novonor-t">Greenfield project, from scratch</h3></div><button type="button" class="pm-x" data-close aria-label="Close">&times;</button></div>
+    <h4>Context</h4><p>Greenfield project: the dashboards were built from the start, based on business rules defined with the business users.</p>
+    <h4>What I did</h4><ul><li>Definition of business rules and mockups with the business users.</li><li>Development of the dashboards from the start of the project.</li><li>SQL in Google BigQuery to create and maintain views.</li><li>Data validation and organization of the analytical layers.</li></ul>
+    <h4>Tools</h4><ul class="stack"><li>Power BI</li><li>SQL</li><li>Google BigQuery</li><li>Mockups</li></ul>
+    <p class="pm-note">The dashboards are private. See a sample layout, with fictitious values, in <a href="#examples" data-close>Dashboard examples</a>.</p>
+  </div>
+</dialog>
+
+<dialog class="pm" id="m-tim" aria-labelledby="m-tim-t">
+  <div class="pm-in">
+    <div class="pm-head"><div><span class="tag">Telecommunications · TIM</span><h3 id="m-tim-t">Fraud prevention</h3></div><button type="button" class="pm-x" data-close aria-label="Close">&times;</button></div>
+    <h4>Context</h4><p>Strategic dashboard for the fraud prevention team, covering blocks, adjustments and plan activations.</p>
+    <h4>What I did</h4><ul><li>Development of the dashboard for blocks, adjustments and plan activations.</li><li>Visuals and analytical improvements to support the fraud prevention team.</li></ul>
+    <h4>Tools</h4><ul class="stack"><li>Power BI</li><li>Strategic dashboards</li></ul>
+    <p class="pm-note">The dashboards are private. See a sample layout, with fictitious values, in <a href="#examples" data-close>Dashboard examples</a>.</p>
+  </div>
+</dialog>
+
+<dialog class="pm" id="m-kof" aria-labelledby="m-kof-t">
+  <div class="pm-in">
+    <div class="pm-head"><div><span class="tag">Beverages · KOF Coca-Cola</span><h3 id="m-kof-t">Source to Contract and Procure to Pay</h3></div><button type="button" class="pm-x" data-close aria-label="Close">&times;</button></div>
+    <h4>Context</h4><p>Involved from the early phase of the project, in the Source to Contract and Procure to Pay processes.</p>
+    <h4>What I did</h4><ul><li>Functional analysis and definition.</li><li>Mockups and dashboards for Source to Contract and Procure to Pay.</li><li>Functional validations with the Colombia and Mexico teams.</li></ul>
+    <h4>Tools</h4><ul class="stack"><li>Power BI</li><li>Functional analysis</li><li>Mockups</li></ul>
+    <p class="pm-note">The dashboards are private. See a sample layout, with fictitious values, in <a href="#examples" data-close>Dashboard examples</a>.</p>
+  </div>
+</dialog>
+
+<dialog class="pm" id="m-alpargatas" aria-labelledby="m-alpargatas-t">
+  <div class="pm-in">
+    <div class="pm-head"><div><span class="tag">Consumer goods · Alpargatas</span><h3 id="m-alpargatas-t">Dashboards by process tower</h3></div><button type="button" class="pm-x" data-close aria-label="Close">&times;</button></div>
+    <h4>Context</h4><p>Power BI dashboards for the PTP (Procure to Pay), OTC (Order to Cash), RTR (Record to Report) and HTR (Hire to Retire) process towers.</p>
+    <h4>What I did</h4><ul><li>Creation, improvement and maintenance of dashboards.</li><li>DAX measures and modeling adjustments.</li><li>Executive presentations of the improvements delivered.</li><li>Management of updates on the visualization portal.</li></ul>
+    <h4>Tools</h4><ul class="stack"><li>Power BI</li><li>DAX</li><li>Data modeling</li></ul>
+    <p class="pm-note">The dashboards are private. See a sample layout, with fictitious values, in <a href="#examples" data-close>Dashboard examples</a>.</p>
+  </div>
+</dialog>
+</template>
+<template id="tpl-es">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Daniel Garcia Costa</a>
+    <nav aria-label="Secciones">
+      <ul>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#proyecto">Proyectos</a></li>
+        <li><a href="#herramientas">Competencias</a></li>
+        <li><a href="#ia">IA</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li class="lang-sel"><label class="sr-only" for="lang">Idioma</label><select id="lang" aria-label="Idioma"><option value="pt">PT</option><option value="en">EN</option><option value="es" selected>ES</option></select></li>
+      
+        <li class="theme"><button type="button" id="theme" data-to-light="Cambiar al tema claro" data-to-dark="Cambiar al tema oscuro" aria-label="Cambiar al tema oscuro" title="Cambiar al tema oscuro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Analista de BI que desconfía del número demasiado perfecto</h1>
+      <p class="lead">Soy analista de datos y BI y llevo el proyecto desde los requisitos hasta un dashboard en uso: levanto requisitos y reglas de negocio, diseño mockups, modelo y valido los datos y doy soporte al dashboard después de la entrega. Trabajo en procesos como PTP, OTC, RTR, STC y HTR y uso IA para escribir y revisar DAX y SQL.</p>
+      <ul class="stack tools-hero" aria-label="Herramientas que uso"><li>Power BI</li><li>DAX</li><li>Power Query M</li><li>SQL</li><li>Google BigQuery</li><li>Python</li><li>APIs REST</li><li>Modelado de datos</li></ul>
+      <div class="actions">
+        <a class="btn primary" href="#contacto">Hablemos</a>
+        <a class="btn ghost" href="Curriculo_Daniel_Garcia_Costa.pdf" download title="Currículum en PDF (en portugués)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>Descargar currículum</a>
+      </div>
+      <ul class="stats" aria-label="Números de la carrera"><li><strong>3+</strong><span>años como analista de datos</span></li><li><strong>9</strong><span>países con proyectos en uso</span></li><li><strong>5</strong><span>proyectos en los que he participado</span></li></ul>
+      <p class="countries"><b>Proyectos en uso en:</b> Argentina · Brasil · Colombia · Costa Rica · Guatemala · México · Nicaragua · Panamá · Uruguay</p>
+    </div>
+
+    <div class="avatar" role="img" aria-label="Foto de Daniel Garcia Costa">
+      <span class="ring ring-a"></span><span class="ring ring-b"></span>
+      <span class="orbit o1"><i></i></span><span class="orbit o2"><i></i></span><span class="orbit o3"><i></i></span>
+      <div class="photo"><span class="mono" aria-hidden="true">DG</span><img src="img/foto.webp" alt="" width="800" height="800" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div>
+    </div>
+  </div>
+</div>
+
+<section id="sobre-mi">
+  <div class="wrap about">
+    <div class="txt">
+      <p class="eyebrow">Sobre mí</p>
+      <h2>Entiendo el negocio antes de diseñar el dashboard</h2>
+      <p class="lead-p">Soy analista de datos y BI, formado en Ingeniería de Producción, con un MBA en Supply Chain y Logística y un posgrado en Análisis de Datos. Esa base me ayuda a hablar el idioma del negocio en procesos como compras y pagos, ventas y cobros, contabilidad, RR. HH. y contratos.</p>
+      <p>En los proyectos, participo desde el levantamiento de requisitos y los mockups con las áreas usuarias hasta la entrega y el soporte. Construyo dashboards en Power BI con DAX, organizo las capas analíticas con SQL en Google BigQuery y valido los datos y las reglas antes de que el dashboard entre en uso.</p><p>En mi proyecto personal del Brasileirão hice el camino completo: extracción de datos por API en Power Query M, modelado dimensional, 60 medidas DAX y una app que se instala en el celular.</p>
+    </div>
+    <div class="side">
+      <div class="icard"><header><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/></svg></span><h3>Formación académica</h3></header><div class="deg"><b>Posgrado en Análisis de Datos</b><span>Descomplica Faculdade Digital</span><small>Nov 2024 a Nov 2025</small></div><div class="deg"><b>MBA en Supply Chain Management y Logística</b><span>Descomplica Faculdade Digital</span><small>Nov 2023 a Nov 2024</small></div><div class="deg"><b>Licenciatura en Ingeniería de Producción</b><span>Centro Universitário UniCarioca</span><small>Jul 2017 a Dic 2022</small></div></div>
+      <div class="icard"><header><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg></span><h3>Idiomas</h3></header><div class="lang-row"><b>Portugués</b><span class="dots" role="img" aria-label="Nivel 5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>Nativo</span></div><div class="lang-row"><b>Inglés</b><span class="dots" role="img" aria-label="Nivel 3 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span>Intermedio</span></div><div class="lang-row"><b>Español</b><span class="dots" role="img" aria-label="Nivel 4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span>Avanzado</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <h2 class="sec">Experiencia</h2>
+    <p class="intro">Los dashboards de los clientes son privados, por eso aquí no hay capturas de pantalla. Con gusto explico cada proyecto en una conversación, y más abajo hay <a href="#ejemplos">ejemplos ilustrativos con datos ficticios</a>.</p>
+
+    <div class="xps">
+      <article class="xp">
+        <div class="xp-top"><span class="xp-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>jun 2024 — hoy</span><span class="xp-dur" data-from="2024-06" data-to="">2 años y 7 meses</span></div>
+        <h3>Analista de Business Intelligence (Nivel Intermedio)</h3>
+        <p class="xp-co"><b>Accenture</b> · Río de Janeiro</p>
+        <p class="xp-sum">Participo en proyectos de BI de principio a fin para grandes clientes: desde el levantamiento de requisitos y los mockups hasta la entrega, la presentación ejecutiva y el soporte de los dashboards. Los proyectos se usaron en 9 países.</p>
+        <h4 class="xp-h">Responsabilidades</h4><ul><li>Levantamiento de requisitos y definición de reglas de negocio con las áreas usuarias.</li><li>Mockups y validación funcional con las áreas usuarias.</li><li>Desarrollo de dashboards en Power BI, con medidas DAX y ajustes de modelado.</li><li>SQL en Google BigQuery: creación y mantenimiento de vistas, validación de datos y organización de las capas analíticas.</li><li>Presentaciones ejecutivas de las mejoras entregadas.</li><li>Gestión de las actualizaciones en el portal de visualización y soporte de los dashboards.</li></ul>
+        <h4 class="xp-h">Cómo llevo un proyecto</h4><ol class="steps"><li>Requisitos</li><li>Reglas de negocio y mockups</li><li>Capas analíticas (SQL)</li><li>Modelo y medidas (Power BI + DAX)</li><li>Validación de datos y funcional</li><li>Presentación ejecutiva</li><li>Soporte</li></ol>
+        <h4 class="xp-h">Proyectos en los que participé</h4><div class="xp-projs"><div class="xp-proj"><div class="xp-proj-h"><b>Novonor</b><span class="sector">Construcción</span></div><p>Proyecto greenfield, desde cero</p><ul><li>Definición de reglas de negocio y mockups con las áreas usuarias.</li><li>Desarrollo de los dashboards desde el inicio del proyecto.</li><li>SQL en Google BigQuery para crear y mantener vistas.</li><li>Validación de datos y organización de las capas analíticas.</li></ul><button type="button" class="link" data-open="m-novonor">Ver detalles</button></div><div class="xp-proj"><div class="xp-proj-h"><b>TIM</b><span class="sector">Telecomunicaciones</span></div><p>Prevención de fraude</p><ul><li>Desarrollo del dashboard de bloqueos, ajustes y activación de planes.</li><li>Visuales y mejoras analíticas para apoyar al equipo de prevención de fraude.</li></ul><button type="button" class="link" data-open="m-tim">Ver detalles</button></div><div class="xp-proj"><div class="xp-proj-h"><b>KOF Coca-Cola</b><span class="sector">Bebidas</span></div><p>Source to Contract y Procure to Pay</p><ul><li>Análisis y definición funcional.</li><li>Mockups y dashboards de Source to Contract y Procure to Pay.</li><li>Validaciones funcionales con los equipos de Colombia y México.</li></ul><button type="button" class="link" data-open="m-kof">Ver detalles</button></div><div class="xp-proj"><div class="xp-proj-h"><b>Alpargatas</b><span class="sector">Bienes de consumo</span></div><p>Dashboards por proceso</p><ul><li>Creación, mejora y mantenimiento de dashboards.</li><li>Medidas DAX y ajustes de modelado.</li><li>Presentaciones ejecutivas de las mejoras entregadas.</li><li>Gestión de las actualizaciones en el portal de visualización.</li></ul><button type="button" class="link" data-open="m-alpargatas">Ver detalles</button></div></div>
+        <h4 class="xp-h">Herramientas</h4>
+        <ul class="stack"><li>Power BI</li><li>DAX</li><li>SQL</li><li>Google BigQuery</li><li>Modelado de datos</li><li>Mockups</li><li>Análisis funcional</li></ul>
+        <p class="xp-countries"><b>En uso en 9 países:</b> Argentina · Brasil · Colombia · Costa Rica · Guatemala · México · Nicaragua · Panamá · Uruguay</p>
+      </article>
+      <article class="xp">
+        <div class="xp-top"><span class="xp-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>mar 2021 — may 2024</span><span class="xp-dur" data-from="2021-03" data-to="2024-05">3 años y 3 meses</span></div>
+        <h3>Asistente Administrativo</h3><p class="xp-promo">Ascendido desde Auxiliar Administrativo (mar 2021 a jun 2022)</p>
+        <p class="xp-co"><b>BAP Administração de Bens</b></p>
+        <ul><li>Elaboración de hojas de cálculo, dashboards y KPIs mensuales para monitorear el desempeño y proponer mejoras de procesos.</li><li>Auditorías internas enfocadas en controles y riesgos, con presentación de los resultados a la gerencia.</li><li>Gestión de pagos administrativos, conciliaciones, balances mensuales y registro de facturas en el sistema contable.</li><li>Registro de proveedores y contratos, renegociación de contratos y apoyo a la gestión en metas presupuestarias y propuestas a clientes.</li></ul>
+        <ul class="stack"><li>Hojas de cálculo</li><li>KPIs</li><li>Dashboards</li><li>Auditoría interna</li><li>Conciliaciones</li></ul>
+      </article>
+      <article class="xp">
+        <div class="xp-top"><span class="xp-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>oct 2019 — feb 2021</span><span class="xp-dur" data-from="2019-10" data-to="2021-02">1 año y 5 meses</span></div>
+        <h3>Auxiliar de Logística</h3>
+        <p class="xp-co"><b>American Airlines</b></p>
+        <ul><li>Conteos de inventario para conciliar el stock físico con el sistema.</li><li>Coordinación de la recepción y devolución de materiales e informes logísticos.</li></ul>
+        <ul class="stack"><li>Control de inventario</li><li>Conciliación de stock</li><li>Informes logísticos</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="proyecto">
+  <div class="wrap">
+    <h2 class="sec">Proyectos</h2>
+    <div class="appbox proj-first" id="clientes">
+      <h3 class="sub">Proyectos en clientes</h3>
+      <p class="intro">Los dashboards son privados, así que no muestro capturas de ellos. Cada tarjeta abre los detalles: contexto, lo que hice y las herramientas.</p>
+      <ul class="pcards">
+          <li class="pcard"><span class="sector">Construcción</span><h4>Novonor: Proyecto greenfield, desde cero</h4><p>Reglas de negocio, mockups y dashboards desde el inicio, con SQL en Google BigQuery.</p><ul class="stack"><li>Power BI</li><li>SQL</li><li>Google BigQuery</li><li>Mockups</li></ul><button type="button" class="more" data-open="m-novonor" aria-haspopup="dialog">Ver detalles</button></li>
+          <li class="pcard"><span class="sector">Telecomunicaciones</span><h4>TIM: Prevención de fraude</h4><p>Dashboard estratégico de bloqueos, ajustes y activación de planes para el equipo de prevención de fraude.</p><ul class="stack"><li>Power BI</li><li>Dashboards estratégicos</li></ul><button type="button" class="more" data-open="m-tim" aria-haspopup="dialog">Ver detalles</button></li>
+          <li class="pcard"><span class="sector">Bebidas</span><h4>KOF Coca-Cola: Source to Contract y Procure to Pay</h4><p>Del análisis funcional a los mockups y dashboards, con validaciones junto a equipos de dos países.</p><ul class="stack"><li>Power BI</li><li>Análisis funcional</li><li>Mockups</li></ul><button type="button" class="more" data-open="m-kof" aria-haspopup="dialog">Ver detalles</button></li>
+          <li class="pcard"><span class="sector">Bienes de consumo</span><h4>Alpargatas: Dashboards por proceso</h4><p>Creación, mejora y mantenimiento de dashboards en Power BI para los procesos PTP, OTC, RTR y HTR.</p><ul class="stack"><li>Power BI</li><li>DAX</li><li>Modelado de datos</li></ul><button type="button" class="more" data-open="m-alpargatas" aria-haspopup="dialog">Ver detalles</button></li>
+          </ul>
+    </div>
+    <div class="appbox" id="pessoais">
+      <h3 class="sub">Proyectos personales</h3>
+      <p class="proj-name"><b>Brasileirão Série A</b> · dashboard en Power BI y app interactiva (la página del proyecto está en portugués)</p>
+<div class="project">
+      <div>
+        <h3>Un modelo que se actualiza con la temporada</h3>
+        <p>Dashboard en Power BI con tres temporadas (2024 a 2026). Los datos llegan desde la API de football-data.org mediante Power Query M, y el modelo se actualiza sin trabajo manual.</p>
+        <p>La decisión central fue guardar dos filas por partido, una desde la perspectiva de cada equipo. Así, sumar puntos se vuelve una agregación simple y el análisis de la ventaja de local sale casi gratis, sin esparcir <code>USERELATIONSHIP</code> por las medidas.</p>
+        <ul class="facts">
+          <li><strong>1.140</strong><span>partidos</span></li>
+          <li><strong>27</strong><span>clubes</span></li>
+          <li><strong>60</strong><span>medidas DAX</span></li>
+          <li><strong>5</strong><span>páginas</span></li>
+        </ul>
+        <ul class="stack" aria-label="Tecnologías">
+          <li>Power BI</li><li>DAX</li><li>Power Query M</li><li>Python</li><li>Pillow</li><li>APIs REST</li><li>Modelado dimensional</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="https://daniel-garcia-costa.github.io/brasileirao/">Abrir el proyecto</a>
+          <a class="btn ghost" href="https://github.com/Daniel-Garcia-Costa/brasileirao">Ver el código en GitHub</a>
+        </div>
+      </div>
+
+      <div>
+        <figure class="chart" style="margin:0 0 28px" aria-labelledby="chart-title">
+      <h2 id="chart-title">Jugar de local vale casi 24 puntos porcentuales</h2>
+      <p class="sub">Aprovechamiento de puntos de todos los clubes, Brasileirão 2026</p>
+      <div class="bars" role="img" aria-label="Aprovechamiento como local: 57,5 por ciento. Como visitante: 33,8 por ciento.">
+        <div class="bar home"><span class="val">57,5%</span><div class="col"></div></div>
+        <div class="bar away"><span class="val">33,8%</span><div class="col"></div></div>
+      </div>
+      <div class="labels"><span>Como local</span><span>Como visitante</span></div>
+    </figure>
+        <h3>Lo que mostraron los datos</h3>
+        <ul class="findings">
+          <li><b>Los locales ganan el 49% de los partidos.</b> Los visitantes ganan el 25%. La localía sigue siendo la variable más fuerte del campeonato.</li>
+          <li><b>Vitória hizo 35 de sus 44 puntos en casa y solo 9 de visitante.</b> Es la mayor dependencia de localía de la temporada.</li>
+          <li><b>Flamengo lidera tanto como local como de visitante.</b> Pocos líderes construyen su campaña en ambos lados.</li>
+          <li><b>Botafogo fue 5.º en las rondas 21 y 22 y terminó 17.º.</b> La tabla final muestra el desenlace; la trayectoria ronda por ronda muestra dónde se torció la campaña.</li>
+        </ul>
+        <h3 style="margin-top:26px">Lo que el proyecto no hace</h3>
+        <p>No hay goles esperados (xG) en fuentes gratuitas para el campeonato brasileño, los datos de goleadores son parciales y las tarjetas están en el plan de pago de la API. Dejé estos límites documentados en la página del proyecto.</p>
+      </div>
+    </div>
+
+    <div class="project appbox" id="app">
+      <div>
+        <h3>App interactiva: el dashboard en el navegador y en el celular</h3>
+        <p>Para quien no tiene Power BI, rehice las cinco pantallas como una app web. Se puede cambiar de temporada, elegir un club y seguir su campaña ronda por ronda, todo en el navegador. (La interfaz de la app está en portugués.)</p>
+        <ul class="stack" aria-label="Tecnologías de la app"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li><li>PWA</li><li>Python</li></ul>
+        <div class="actions">
+          <a class="btn primary" href="https://daniel-garcia-costa.github.io/brasileirao/app.html">Abrir la app</a>
+          <a class="btn ghost" href="https://github.com/Daniel-Garcia-Costa/brasileirao">Ver el código en GitHub</a>
+        </div>
+      </div>
+      <div>
+        <h3>Lo que hace</h3>
+        <ul class="findings"><li><b>Filtra por temporada y por club.</b> Son tres temporadas y 27 clubes, con clasificación, últimos partidos, diferencia de goles y el mapa de resultados ronda por ronda.</li><li><b>Se instala en el celular.</b> Funciona a pantalla completa y abre incluso sin internet después de la primera visita.</li></ul>
+        <h3 style="margin-top:26px">Cómo se creó</h3>
+        <ol class="findings"><li><b>Datos.</b> Exporté desde mi modelo en Power BI las tablas de partidos (dos filas por partido), clubes y goleadores, y las incrusté en la app.</li><li><b>Cálculo.</b> La clasificación y los indicadores se calculan en el navegador, con los mismos criterios de desempate de la CBF que usé en DAX.</li><li><b>Visual.</b> Un único archivo en HTML, CSS y JavaScript, con los gráficos dibujados en SVG y sin bibliotecas de gráficos. Publicado en GitHub Pages.</li><li><b>Celular.</b> Diseño propio, con el menú abajo, instalable como aplicación (PWA) y con uso sin conexión después de la primera visita.</li><li><b>Apoyo de IA.</b> Desarrollé la app con el apoyo de Claude, que escribió el código a partir de lo que yo pedía. Yo definí qué debía responder cada pantalla y revisé el resultado.</li><li><b>Verificación.</b> Comparé los números de la app con los de Power BI: clasificación, goles, goleadores y localía.</li></ol>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section id="ejemplos">
+  <div class="wrap">
+    <h2 class="sec">Ejemplos de dashboards</h2>
+    <p class="intro">Cuatro diseños de ejemplo, inspirados en el tipo de dashboards que desarrollo en los proyectos. Haz clic en una imagen para ampliarla.</p>
+    <div class="notice" role="note"><p><strong>Atención: son solo ejemplos.</strong> Estos dashboards ilustran cómo estructuro y construyo dashboards. Todos los valores, nombres, fechas y categorías son ficticios y no representan datos de ningún cliente ni empresa.</p></div>
+    <ul class="gallery">
+        <li class="shot">
+          <button type="button" data-full="img/exemplo-1-full.webp" data-title="Volumen de compras (Source to Contract)" aria-label="Ampliar: Volumen de compras (Source to Contract)">
+            <img src="img/exemplo-1-thumb.webp" alt="Dashboard en tonos rojos con filtros laterales, tarjetas de indicadores y cinco gráficos. Valores ficticios." loading="lazy" width="900" height="600">
+          </button>
+          <div class="cap">
+            <h3>Volumen de compras (Source to Contract)</h3>
+            <p>Indicadores de solicitudes, evolución semanal y volumen por región y por subproceso.</p>
+            <span class="tag">Valores ficticios</span>
+          </div>
+        </li>
+        <li class="shot">
+          <button type="button" data-full="img/exemplo-2-full.webp" data-title="Dashboard ejecutivo de tickets" aria-label="Ampliar: Dashboard ejecutivo de tickets">
+            <img src="img/exemplo-2-thumb.webp" alt="Dashboard en azul y naranja con siete indicadores y siete gráficos. Valores ficticios." loading="lazy" width="900" height="600">
+          </button>
+          <div class="cap">
+            <h3>Dashboard ejecutivo de tickets</h3>
+            <p>Estado y plazos (SLA), flujo diario, volumen por unidad y por origen de datos.</p>
+            <span class="tag">Valores ficticios</span>
+          </div>
+        </li>
+        <li class="shot">
+          <button type="button" data-full="img/exemplo-3-full.webp" data-title="Gestión de colas y SLA" aria-label="Ampliar: Gestión de colas y SLA">
+            <img src="img/exemplo-3-thumb.webp" alt="Dashboard en negro y gris con gráficos, tabla de historial y filtros laterales. Valores ficticios." loading="lazy" width="900" height="600">
+          </button>
+          <div class="cap">
+            <h3>Gestión de colas y SLA</h3>
+            <p>Evolución de tickets, antigüedad de atención, tipo de factura y desempeño por sucursal y equipo.</p>
+            <span class="tag">Valores ficticios</span>
+          </div>
+        </li>
+        <li class="shot">
+          <button type="button" data-full="img/exemplo-4-full.webp" data-title="Detección y bloqueo" aria-label="Ampliar: Detección y bloqueo">
+            <img src="img/exemplo-4-thumb.webp" alt="Dashboard en azul marino con pestañas laterales, tarjetas y gráficos de columnas. Valores ficticios." loading="lazy" width="900" height="600">
+          </button>
+          <div class="cap">
+            <h3>Detección y bloqueo</h3>
+            <p>Indicadores del período, comparación por segmento y vista histórica con media móvil.</p>
+            <span class="tag">Valores ficticios</span>
+          </div>
+        </li>
+    </ul>
+  </div>
+</section>
+
+<dialog class="zoom" id="zoom" aria-label="Ejemplos de dashboards">
+  <img id="zoom-img" alt="">
+  <div class="zbar"><span id="zoom-cap"></span><button type="button" id="zoom-close">Cerrar</button></div>
+</dialog>
+
+<section id="herramientas">
+  <div class="wrap">
+    <p class="eyebrow">Competencias</p>
+    <h2 class="sec">Herramientas, métodos y dónde los apliqué</h2>
+    <p class="intro">Elige una competencia para ver qué hago con ella, las herramientas que uso y los proyectos en los que apareció.</p>
+    <div class="sk">
+      <div class="sk-grid" role="group" aria-label="Competencias"><button type="button" class="sk-btn" data-sk="bi" aria-pressed="false"><span class="sk-ico" aria-hidden="true">BI</span><span>Power BI y DAX</span></button><button type="button" class="sk-btn" data-sk="sql" aria-pressed="false"><span class="sk-ico" aria-hidden="true">SQL</span><span>SQL y BigQuery</span></button><button type="button" class="sk-btn" data-sk="pq" aria-pressed="false"><span class="sk-ico" aria-hidden="true">M</span><span>Power Query M</span></button><button type="button" class="sk-btn" data-sk="py" aria-pressed="false"><span class="sk-ico" aria-hidden="true">PY</span><span>Python y APIs</span></button><button type="button" class="sk-btn" data-sk="md" aria-pressed="false"><span class="sk-ico" aria-hidden="true">MD</span><span>Modelado de datos</span></button><button type="button" class="sk-btn" data-sk="rq" aria-pressed="false"><span class="sk-ico" aria-hidden="true">RQ</span><span>Requisitos y mockups</span></button><button type="button" class="sk-btn" data-sk="pr" aria-pressed="false"><span class="sk-ico" aria-hidden="true">PR</span><span>Procesos de negocio</span></button><button type="button" class="sk-btn" data-sk="kp" aria-pressed="false"><span class="sk-ico" aria-hidden="true">KP</span><span>KPIs y calidad de datos</span></button><button type="button" class="sk-btn" data-sk="doc" aria-pressed="false"><span class="sk-ico" aria-hidden="true">DOC</span><span>Documentación y mejora</span></button><button type="button" class="sk-btn" data-sk="ia" aria-pressed="false"><span class="sk-ico" aria-hidden="true">IA</span><span>IA aplicada a datos</span></button><button type="button" class="sk-btn" data-sk="ct" aria-pressed="false"><span class="sk-ico" aria-hidden="true">CT</span><span>Controles y conciliaciones</span></button><button type="button" class="sk-btn" data-sk="wb" aria-pressed="false"><span class="sk-ico" aria-hidden="true">WB</span><span>Web y Git</span></button></div>
+      <div class="sk-panels" aria-live="polite">
+        <div class="sk-panel" id="skp-bi"><h3>Power BI y DAX</h3><p>Dashboards estratégicos y operativos, informes ejecutivos y gestión del portal de visualización. Medidas DAX escritas y depuradas, con ajustes de modelado.</p><h4>Herramientas y técnicas</h4><ul class="stack"><li>Power BI</li><li>DAX</li><li>Dashboards estratégicos</li><li>Informes ejecutivos</li><li>Portal de visualización</li></ul><h4>En los proyectos</h4><ul class="sk-proj"><li><button type="button" class="sk-chip" data-open="m-novonor">Novonor</button></li><li><button type="button" class="sk-chip" data-open="m-tim">TIM</button></li><li><button type="button" class="sk-chip" data-open="m-kof">KOF Coca-Cola</button></li><li><button type="button" class="sk-chip" data-open="m-alpargatas">Alpargatas</button></li><li><a class="sk-chip" href="#pessoais">Brasileirão Série A</a></li></ul></div>
+        <div class="sk-panel" id="skp-sql"><h3>SQL y BigQuery</h3><p>Creación y mantenimiento de vistas en Google BigQuery, validación de datos y organización de las capas analíticas.</p><h4>Herramientas y técnicas</h4><ul class="stack"><li>SQL</li><li>Google BigQuery</li><li>Vistas</li><li>Capas analíticas</li></ul><h4>En los proyectos</h4><ul class="sk-proj"><li><button type="button" class="sk-chip" data-open="m-novonor">Novonor</button></li></ul></div>
+        <div class="sk-panel" id="skp-pq"><h3>Power Query M</h3><p>Extracción y transformación de datos, incluido el consumo de APIs con actualización programada.</p><h4>Herramientas y técnicas</h4><ul class="stack"><li>Power Query M</li><li>Web.Contents</li><li>Actualización programada</li></ul><h4>En los proyectos</h4><ul class="sk-proj"><li><a class="sk-chip" href="#pessoais">Brasileirão Série A</a></li></ul></div>
+        <div class="sk-panel" id="skp-py"><h3>Python y APIs</h3><p>Automatización, consumo de APIs REST y generación de material visual en código.</p><h4>Herramientas y técnicas</h4><ul class="stack"><li>Python</li><li>Pillow</li><li>APIs REST</li></ul><h4>En los proyectos</h4><ul class="sk-proj"><li><a class="sk-chip" href="#pessoais">Brasileirão Série A</a></li><li><a class="sk-chip" href="#app">App del Brasileirão</a></li></ul></div>
+        <div class="sk-panel" id="skp-md"><h3>Modelado de datos</h3><p>Modelado dimensional y modelado analítico: tablas de hechos y dimensiones pensadas para simplificar las medidas.</p><h4>Herramientas y técnicas</h4><ul class="stack"><li>Modelado dimensional</li><li>Tabla de hechos</li><li>Modelado analítico</li></ul><h4>En los proyectos</h4><ul class="sk-proj"><li><button type="button" class="sk-chip" data-open="m-alpargatas">Alpargatas</button></li><li><a class="sk-chip" href="#pessoais">Brasileirão Série A</a></li></ul></div>
+        <div class="sk-panel" id="skp-rq"><h3>Requisitos y mockups</h3><p>Levantamiento de requisitos, definición de reglas de negocio, mockups y validación funcional con las áreas usuarias.</p><h4>Herramientas y técnicas</h4><ul class="stack"><li>Requisitos</li><li>Reglas de negocio</li><li>Mockups</li><li>Validación funcional</li><li>Análisis funcional</li></ul><h4>En los proyectos</h4><ul class="sk-proj"><li><button type="button" class="sk-chip" data-open="m-novonor">Novonor</button></li><li><button type="button" class="sk-chip" data-open="m-kof">KOF Coca-Cola</button></li></ul></div>
+        <div class="sk-panel" id="skp-pr"><h3>Procesos de negocio</h3><p>Visión de negocio en los procesos PTP (Procure to Pay), OTC (Order to Cash), RTR (Record to Report), HTR (Hire to Retire) y STC (Source to Contract), construida con la Ingeniería de Producción y el MBA en Supply Chain y Logística.</p><h4>Herramientas y técnicas</h4><ul class="stack"><li>PTP</li><li>OTC</li><li>RTR</li><li>HTR</li><li>STC</li></ul><h4>En los proyectos</h4><ul class="sk-proj"><li><button type="button" class="sk-chip" data-open="m-kof">KOF Coca-Cola</button></li><li><button type="button" class="sk-chip" data-open="m-alpargatas">Alpargatas</button></li></ul></div>
+        <div class="sk-panel" id="skp-kp"><h3>KPIs y calidad de datos</h3><p>Definición de indicadores, monitoreo del desempeño y validación de los datos antes de que el dashboard entre en uso.</p><h4>Herramientas y técnicas</h4><ul class="stack"><li>KPIs</li><li>Validación de datos</li><li>Monitoreo del desempeño</li></ul><h4>En los proyectos</h4><ul class="sk-proj"><li><button type="button" class="sk-chip" data-open="m-novonor">Novonor</button></li><li><a class="sk-chip" href="#experiencia">BAP Administração de Bens</a></li><li><a class="sk-chip" href="#app">App del Brasileirão</a></li></ul></div>
+        <div class="sk-panel" id="skp-doc"><h3>Documentación y mejora</h3><p>Documentación de reglas de negocio y de los límites de los datos, mejora de procesos y la metodología MAPA de análisis y solución de problemas, además del White Belt en Lean Six Sigma.</p><h4>Herramientas y técnicas</h4><ul class="stack"><li>Documentación</li><li>Mejora de procesos</li><li>MAPA</li><li>Lean Six Sigma (White Belt)</li></ul><h4>En los proyectos</h4><ul class="sk-proj"><li><a class="sk-chip" href="#pessoais">Brasileirão Série A</a></li><li><a class="sk-chip" href="#experiencia">BAP Administração de Bens</a></li></ul></div>
+        <div class="sk-panel" id="skp-ia"><h3>IA aplicada a datos</h3><p>Uso de Claude y ChatGPT para escribir y depurar medidas DAX, armar y revisar consultas SQL y documentar reglas de negocio. Creación de Claude Skills para estructurar flujos especializados. Yo siempre reviso el resultado.</p><h4>Herramientas y técnicas</h4><ul class="stack"><li>Claude</li><li>ChatGPT</li><li>Claude Skills</li><li>DAX</li><li>SQL</li></ul><h4>En los proyectos</h4><ul class="sk-proj"><li><a class="sk-chip" href="#app">App del Brasileirão</a></li></ul></div>
+        <div class="sk-panel" id="skp-ct"><h3>Controles y conciliaciones</h3><p>Hojas de cálculo, conciliaciones, balances mensuales, auditorías internas de controles y riesgos y conteos de inventario conciliados con el sistema.</p><h4>Herramientas y técnicas</h4><ul class="stack"><li>Hojas de cálculo</li><li>Conciliaciones</li><li>Balances</li><li>Auditoría interna</li><li>Control de inventario</li></ul><h4>En los proyectos</h4><ul class="sk-proj"><li><a class="sk-chip" href="#experiencia">BAP Administração de Bens</a></li><li><a class="sk-chip" href="#experiencia">American Airlines</a></li></ul></div>
+        <div class="sk-panel" id="skp-wb"><h3>Web y Git</h3><p>HTML, CSS y JavaScript para publicar proyectos en la web, y Git y GitHub para versionar y alojar en GitHub Pages.</p><h4>Herramientas y técnicas</h4><ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li><li>PWA</li><li>Git</li><li>GitHub Pages</li></ul><h4>En los proyectos</h4><ul class="sk-proj"><li><a class="sk-chip" href="#app">App del Brasileirão</a></li><li><span class="sk-chip static">Este portafolio</span></li></ul></div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="ia">
+  <div class="wrap">
+    <h2 class="sec">Cómo uso la IA en el trabajo</h2>
+    <p class="intro">Claude y ChatGPT forman parte de mi flujo de trabajo, y siempre reviso yo mismo el resultado.</p>
+    <div class="ai">
+      <div>
+        <h3>DAX</h3>
+        <p>Escritura y depuración de medidas.</p>
+      </div>
+      <div>
+        <h3>SQL en BigQuery</h3>
+        <p>Armado y revisión de consultas.</p>
+      </div>
+      <div>
+        <h3>Documentación</h3>
+        <p>Registro de reglas de negocio y creación de Claude Skills para estructurar flujos de trabajo especializados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contact">
+  <div class="wrap">
+    <div class="cbox">
+      <div>
+        <h2>¿Hablamos?</h2>
+        <p>Estoy abierto a conversar sobre vacantes de análisis de datos y Business Intelligence. Puedo mostrar el proyecto del Brasileirão en detalle o explicar cómo estructuré los dashboards de los clientes.</p>
+      </div>
+      <ul class="clinks"><li><a href="https://wa.me/5521999283169?text=%C2%A1Hola%2C%20Daniel%21%20Vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar." target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span><span class="txt"><b>WhatsApp</b> <span class="sub">Enviar mensaje</span></span><span class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li><li><a href="mailto:danyelgcosta@hotmail.com"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="txt"><b>Correo</b> <span class="sub">Escribir un correo</span></span><span class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li><li><a href="https://www.linkedin.com/in/daniel-garcia-costa-471580202/" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4v11H4zM6 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM10 9h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 3.6 0 4.4 2.3 4.4 5.4V20h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2.2 1.4-2.2 2.8V20h-4z"/></svg></span><span class="txt"><b>LinkedIn</b> <span class="sub">Ver perfil</span></span><span class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li><li><a href="https://github.com/Daniel-Garcia-Costa" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></span><span class="txt"><b>GitHub</b> <span class="sub">Ver repositorios</span></span><span class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li><li><a href="Curriculo_Daniel_Garcia_Costa.pdf" download><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg></span><span class="txt"><b>Currículum</b> <span class="sub">Descargar en PDF</span></span><span class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a></li></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><p class="copy">&copy; <span id="ano">2026</span> Daniel Garcia Costa &middot; Rio de Janeiro</p><p class="credit">Datos del proyecto: football-data.org y Wikimedia Commons.</p></div>
+    <div class="soc"><a href="https://wa.me/5521999283169?text=%C2%A1Hola%2C%20Daniel%21%20Vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar." aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a><a href="https://www.linkedin.com/in/daniel-garcia-costa-471580202/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4v11H4zM6 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM10 9h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 3.6 0 4.4 2.3 4.4 5.4V20h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2.2 1.4-2.2 2.8V20h-4z"/></svg></a><a href="https://github.com/Daniel-Garcia-Costa" aria-label="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a href="mailto:danyelgcosta@hotmail.com" aria-label="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></div>
+  </div>
+</footer>
+
+<dialog class="pm" id="m-novonor" aria-labelledby="m-novonor-t">
+  <div class="pm-in">
+    <div class="pm-head"><div><span class="tag">Construcción · Novonor</span><h3 id="m-novonor-t">Proyecto greenfield, desde cero</h3></div><button type="button" class="pm-x" data-close aria-label="Cerrar">&times;</button></div>
+    <h4>Contexto</h4><p>Proyecto greenfield: los dashboards se construyeron desde el inicio, a partir de las reglas de negocio definidas con las áreas usuarias.</p>
+    <h4>Lo que hice</h4><ul><li>Definición de reglas de negocio y mockups con las áreas usuarias.</li><li>Desarrollo de los dashboards desde el inicio del proyecto.</li><li>SQL en Google BigQuery para crear y mantener vistas.</li><li>Validación de datos y organización de las capas analíticas.</li></ul>
+    <h4>Herramientas</h4><ul class="stack"><li>Power BI</li><li>SQL</li><li>Google BigQuery</li><li>Mockups</li></ul>
+    <p class="pm-note">Los dashboards son privados. Mira un diseño de ejemplo, con valores ficticios, en <a href="#ejemplos" data-close>Ejemplos de dashboards</a>.</p>
+  </div>
+</dialog>
+
+<dialog class="pm" id="m-tim" aria-labelledby="m-tim-t">
+  <div class="pm-in">
+    <div class="pm-head"><div><span class="tag">Telecomunicaciones · TIM</span><h3 id="m-tim-t">Prevención de fraude</h3></div><button type="button" class="pm-x" data-close aria-label="Cerrar">&times;</button></div>
+    <h4>Contexto</h4><p>Dashboard estratégico para el equipo de prevención de fraude, con bloqueos, ajustes y activación de planes.</p>
+    <h4>Lo que hice</h4><ul><li>Desarrollo del dashboard de bloqueos, ajustes y activación de planes.</li><li>Visuales y mejoras analíticas para apoyar al equipo de prevención de fraude.</li></ul>
+    <h4>Herramientas</h4><ul class="stack"><li>Power BI</li><li>Dashboards estratégicos</li></ul>
+    <p class="pm-note">Los dashboards son privados. Mira un diseño de ejemplo, con valores ficticios, en <a href="#ejemplos" data-close>Ejemplos de dashboards</a>.</p>
+  </div>
+</dialog>
+
+<dialog class="pm" id="m-kof" aria-labelledby="m-kof-t">
+  <div class="pm-in">
+    <div class="pm-head"><div><span class="tag">Bebidas · KOF Coca-Cola</span><h3 id="m-kof-t">Source to Contract y Procure to Pay</h3></div><button type="button" class="pm-x" data-close aria-label="Cerrar">&times;</button></div>
+    <h4>Contexto</h4><p>Participación desde la fase inicial del proyecto, en los procesos de Source to Contract y Procure to Pay.</p>
+    <h4>Lo que hice</h4><ul><li>Análisis y definición funcional.</li><li>Mockups y dashboards de Source to Contract y Procure to Pay.</li><li>Validaciones funcionales con los equipos de Colombia y México.</li></ul>
+    <h4>Herramientas</h4><ul class="stack"><li>Power BI</li><li>Análisis funcional</li><li>Mockups</li></ul>
+    <p class="pm-note">Los dashboards son privados. Mira un diseño de ejemplo, con valores ficticios, en <a href="#ejemplos" data-close>Ejemplos de dashboards</a>.</p>
+  </div>
+</dialog>
+
+<dialog class="pm" id="m-alpargatas" aria-labelledby="m-alpargatas-t">
+  <div class="pm-in">
+    <div class="pm-head"><div><span class="tag">Bienes de consumo · Alpargatas</span><h3 id="m-alpargatas-t">Dashboards por proceso</h3></div><button type="button" class="pm-x" data-close aria-label="Cerrar">&times;</button></div>
+    <h4>Contexto</h4><p>Dashboards en Power BI para los procesos PTP (Procure to Pay), OTC (Order to Cash), RTR (Record to Report) y HTR (Hire to Retire).</p>
+    <h4>Lo que hice</h4><ul><li>Creación, mejora y mantenimiento de dashboards.</li><li>Medidas DAX y ajustes de modelado.</li><li>Presentaciones ejecutivas de las mejoras entregadas.</li><li>Gestión de las actualizaciones en el portal de visualización.</li></ul>
+    <h4>Herramientas</h4><ul class="stack"><li>Power BI</li><li>DAX</li><li>Modelado de datos</li></ul>
+    <p class="pm-note">Los dashboards son privados. Mira un diseño de ejemplo, con valores ficticios, en <a href="#ejemplos" data-close>Ejemplos de dashboards</a>.</p>
+  </div>
+</dialog>
+</template>
+
 <script>
 (function () {
-  var dlg = document.getElementById('zoom'), img = document.getElementById('zoom-img'), cap = document.getElementById('zoom-cap');
-  document.querySelectorAll('.shot button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      img.src = b.dataset.full;
-      img.alt = b.getAttribute('aria-label') + ' (valores fictícios)';
-      cap.textContent = b.dataset.title + ' · valores fictícios';
-      dlg.showModal();
+  var root = document.getElementById('app-root'), html = document.documentElement;
+  var META = {"pt": {"title": "Daniel Garcia Costa | Analista de Business Intelligence", "desc": "Portfólio de Daniel Garcia Costa, analista de BI com Power BI, DAX, SQL (BigQuery) e Python. Projetos, experiência e contato.", "ogt": "", "ogd": "", "html": "pt-BR"}, "en": {"title": "Daniel Garcia Costa | Business Intelligence Analyst", "desc": "Portfolio of Daniel Garcia Costa, BI analyst working with Power BI, DAX, SQL (BigQuery) and Python. Projects, experience and contact.", "ogt": "", "ogd": "", "html": "en"}, "es": {"title": "Daniel Garcia Costa | Analista de Business Intelligence", "desc": "Portafolio de Daniel Garcia Costa, analista de BI con Power BI, DAX, SQL (BigQuery) y Python. Proyectos, experiencia y contacto.", "ogt": "", "ogd": "", "html": "es"}};
+  var cache = { pt: root.innerHTML };
+  var cur = 'pt';
+
+  function stored() { try { return localStorage.getItem('idioma'); } catch (e) { return null; } }
+  function detect() {
+    var q = (location.search.match(/[?&]lang=(pt|en|es)\b/) || [])[1];
+    if (q) { return q; }
+    var s = stored(); if (s === 'pt' || s === 'en' || s === 'es') { return s; }
+    var n = (navigator.language || 'pt').toLowerCase();
+    return n.indexOf('es') === 0 ? 'es' : (n.indexOf('pt') === 0 ? 'pt' : 'en');
+  }
+  function setMeta(sel, attr, val) { var el = document.querySelector(sel); if (el) { el.setAttribute(attr, val); } }
+
+  // ---- a cada (re)desenho do conteúdo ----
+  function setup() {
+    var l = (html.lang || 'pt').slice(0, 2);
+    // duração de cada experiência
+    var T = { pt: { y: ['ano', 'anos'], m: ['mês', 'meses'], j: ' e ' }, es: { y: ['año', 'años'], m: ['mes', 'meses'], j: ' y ' }, en: { y: ['yr', 'yrs'], m: ['mo', 'mos'], j: ' ' } }[l];
+    document.querySelectorAll('[data-from]').forEach(function (el) {
+      var f = el.getAttribute('data-from').split('-'), t = el.getAttribute('data-to'), n = new Date();
+      var ty = t ? +t.split('-')[0] : n.getFullYear(), tm = t ? +t.split('-')[1] : n.getMonth() + 1;
+      var months = (ty - (+f[0])) * 12 + (tm - (+f[1])) + 1, y = Math.floor(months / 12), m = months % 12, a = [];
+      if (y) { a.push(y + ' ' + T.y[y > 1 ? 1 : 0]); }
+      if (m) { a.push(m + ' ' + T.m[m > 1 ? 1 : 0]); }
+      if (a.length) { el.textContent = a.join(T.j); }
     });
-  });
-  document.getElementById('zoom-close').addEventListener('click', function () { dlg.close(); });
-  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-})();
-</script>
-<script>
-(function () {
-  // janelas de detalhes dos projetos
+    // competências
+    var sk = document.querySelectorAll('.sk-btn'), sp = document.querySelectorAll('.sk-panel');
+    function skPick(id, rolar) {
+      sk.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-sk') === id)); });
+      sp.forEach(function (p) { p.hidden = (p.id !== 'skp-' + id); });
+      if (rolar && window.matchMedia('(max-width: 820px)').matches) { document.querySelector('.sk-panels').scrollIntoView({ block: 'start' }); }
+    }
+    sk.forEach(function (c) { c.addEventListener('click', function () { skPick(c.getAttribute('data-sk'), true); }); });
+    if (sk.length) { skPick(sk[0].getAttribute('data-sk'), false); }
+    // ampliar os exemplos de dashboards
+    var dlg = document.getElementById('zoom'), zi = document.getElementById('zoom-img'), zc = document.getElementById('zoom-cap');
+    document.querySelectorAll('.shot button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        zi.src = b.dataset.full; zi.alt = b.getAttribute('aria-label') + ' (' + (l === 'en' ? 'fictitious values' : l === 'es' ? 'valores ficticios' : 'valores fictícios') + ')';
+        zc.textContent = b.dataset.title + ' · ' + (l === 'en' ? 'fictitious values' : l === 'es' ? 'valores ficticios' : 'valores fictícios');
+        dlg.showModal();
+      });
+    });
+    var zx = document.getElementById('zoom-close'); if (zx) { zx.addEventListener('click', function () { dlg.close(); }); }
+    if (dlg) { dlg.addEventListener('click', function (e) { if (e.target === dlg) { dlg.close(); } }); }
+    // tema claro/escuro
+    var tb = document.getElementById('theme');
+    if (tb) { tb.addEventListener('click', function () { var n = curTheme() === 'dark' ? 'light' : 'dark'; html.setAttribute('data-theme', n); try { localStorage.setItem('tema', n); } catch (e) {} paintTheme(); }); }
+    paintTheme();
+    // ano do rodapé
+    var y = document.getElementById('ano'); if (y) { y.textContent = new Date().getFullYear(); }
+    // seletor de idioma
+    var sel = document.getElementById('lang');
+    if (sel) { sel.value = cur; sel.addEventListener('change', function () { try { localStorage.setItem('idioma', sel.value); } catch (e) {} render(sel.value, true); }); }
+  }
+
+  // ---- tema ----
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function curTheme() { return html.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light'); }
+  function paintTheme() {
+    var b = document.getElementById('theme'); if (!b) { return; }
+    var t = curTheme() === 'dark' ? b.getAttribute('data-to-light') : b.getAttribute('data-to-dark');
+    b.setAttribute('aria-label', t); b.setAttribute('title', t);
+  }
+  if (mq.addEventListener) { mq.addEventListener('change', paintTheme); }
+
+  // ---- janelas de detalhes dos projetos (vale para qualquer idioma) ----
   document.addEventListener('click', function (e) {
     var op = e.target.closest('[data-open]');
     if (op) { var d = document.getElementById(op.getAttribute('data-open')); if (d && d.showModal) { d.showModal(); } return; }
@@ -650,14 +1545,24 @@ button.link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px
     if (cl) { var p = cl.closest('dialog'); if (p) { p.close(); } return; }
     if (e.target.tagName === 'DIALOG') { e.target.close(); }
   });
-  // competências interativas
-  var chips = document.querySelectorAll('.chip'), panels = document.querySelectorAll('.skill-panel');
-  function pick(id) {
-    chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-skill') === id)); });
-    panels.forEach(function (p) { p.hidden = (p.id !== 'sk-' + id); });
+
+  // ---- troca de idioma ----
+  function render(l, userChoice) {
+    var y = window.scrollY;
+    if (!cache[l]) { cache[l] = document.getElementById('tpl-' + l).innerHTML; }
+    cur = l;
+    root.innerHTML = cache[l];
+    html.lang = META[l].html; document.title = META[l].title;
+    setMeta('meta[name="description"]', 'content', META[l].desc);
+    setMeta('meta[property="og:title"]', 'content', META[l].ogt);
+    setMeta('meta[property="og:description"]', 'content', META[l].ogd);
+    if (userChoice && window.history && history.replaceState) { history.replaceState(null, '', location.pathname + (l === 'pt' ? '' : '?lang=' + l)); }
+    setup();
+    if (userChoice) { window.scrollTo({ top: y, behavior: 'instant' }); }
+    html.classList.remove('swap');
   }
-  chips.forEach(function (c) { c.addEventListener('click', function () { pick(c.getAttribute('data-skill')); }); });
-  if (chips.length) { pick(chips[0].getAttribute('data-skill')); }
+
+  try { render(detect(), false); } finally { html.classList.remove('swap'); }
 })();
 </script>
 </body>
